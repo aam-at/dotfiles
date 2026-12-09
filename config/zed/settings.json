@@ -148,6 +148,11 @@
     }
   },
   "lsp": {
+    "clangd": {
+      "binary": {
+        "arguments": ["--background-index"]
+      }
+    },
     "gopls": {
       "initialization_options": {
         "gofumpt": true,
@@ -193,7 +198,8 @@
   },
   "file_types": {
     "Dockerfile": ["Dockerfile", "Dockerfile.*"],
-    "JSON": ["json", "jsonc", "*.code-snippets"]
+    "JSON": ["json", "jsonc", "*.code-snippets"],
+    "C++": ["cu", "cuh"]
   },
   "project_panel": {
     "button": true,

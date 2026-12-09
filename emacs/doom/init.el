@@ -5,6 +5,7 @@
 
 (add-to-list 'load-path (expand-file-name "../config" doom-user-dir))
 (require 'config-lsp)
+(require 'config-cpp)
 
 (doom! :completion
        (corfu +icons +orderless +dabbrev)

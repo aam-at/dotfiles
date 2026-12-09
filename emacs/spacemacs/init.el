@@ -4,6 +4,7 @@
 
 (add-to-list 'load-path (expand-file-name "../config" (file-name-directory load-file-name)))
 (require 'config-lsp)
+(require 'config-cpp)
 (require 'config-ui)
 (require 'config-wayland)
 
@@ -88,7 +89,7 @@ This function should only modify configuration layer settings."
                           tree-sitter-fold-indicators-enable nil)
              (c-c++ :variables
                     c-c++-adopt-subprojects t
-                    c-c++-backend ,(and (aam/lsp-client-p) 'lsp-ccls)
+                    c-c++-backend ,(and (aam/lsp-client-p) 'lsp-clangd)
                     c-c++-dap-adapters '(dap-lldb dap-cpptools)
                     c-c++-default-mode-for-headers 'c++-mode
                     c-c++-enable-clang-format-on-save t
@@ -819,6 +820,7 @@ before packages are loaded."
   (autoload 'aam/writing-setup "config-writing" "Setup writing configurations" t)
   ;; load configs
   (aam/common-setup)
+  (aam/cpp-setup)
   (if (aam/lsp-client-p)
       (with-eval-after-load 'lsp-mode (aam/lsp-setup)))
   (condition-case err

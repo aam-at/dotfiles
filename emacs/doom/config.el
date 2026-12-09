@@ -353,6 +353,7 @@
 (autoload 'aam/mail-setup "config-mail" nil t)
 
 (aam/common-setup)
+(aam/cpp-setup)
 
 (defun aam/org-agenda-daily-overview ()
   "Open the shared Daily overview agenda command."

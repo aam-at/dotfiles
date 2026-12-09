@@ -679,5 +679,13 @@
   "github.copilot.chat.editor.temporalContext.enabled": true,
   "github.copilot.nextEditSuggestions.enabled": true,
   "python.analysis.typeCheckingMode": "standard",
+  "files.associations": {
+    "*.cu": "cpp",
+    "*.cuh": "cpp"
+  },
+  "clangd.arguments": ["--background-index"],
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "pixi-vscode.defaultChannels": ["conda-forge"],
+  "pixi-vscode.defaultPlatforms": ["linux-64"],
   "claudeCode.useTerminal": true
 }
