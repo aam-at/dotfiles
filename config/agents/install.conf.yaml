@@ -33,3 +33,10 @@
     ~/.omp/agent/config.yml:
       create: true
       path: omp/config.yml
+
+- shell:
+    # A copy: rerun this after changing the script.
+    - command: mkdir -p ~/.local/bin && install -m755 comments/strip_comments.py ~/.local/bin/strip-comments
+      description: Copy strip-comments into ~/.local/bin
+    - command: strip-comments install claude codex agy cmd copilot
+      description: Hide code comments from agents (strip-comments)

@@ -1,3 +1,37 @@
+_copilot_typed_positionals() {
+  local -a path
+  local options word i level=0 count=0 operands=0 value=0
+  local required=" --interactive -i --prompt -p --decision --choice --model --reasoning-effort --effort --context --auto-tier --fusion-tier --agent --name -n --session-id --new-session-id -C --log-dir --extension-sdk-path --extension-preload --config-dir --log-level --save-trajectory-output --prefer-version --stream --output-format --add-dir --attachment --disable-mcp-server --add-github-mcp-toolset --add-github-mcp-tool --plugin-dir --additional-mcp-config --mcp-github-auth --additional-content-exclusion-policies --max-autopilot-continues --mode --host --port --session-idle-timeout --auth-token-env --collect-debug-logs --collect-debug-logs-output --ahp-authenticate --environment --host-environment --host-compute-id --host-ahp-token --host-ahp-listen --host-directory --dynamic-retrieval --enable-mcp-server --max-ai-credits --usage-output-file " optional=" --resume -r --connect --worktree -w --share --allow-tool --deny-tool --available-tools --excluded-tools --secret-env-vars --allow-url --deny-url --bash-env --mouse --ahp "
+  path=()
+  while [[ $# -gt 0 && "$1" != -- ]]; do
+    path+=("$1")
+    shift
+  done
+  shift
+  options=" $* "
+  for ((i = 1; i < COMP_CWORD; i++)); do
+    word="${COMP_WORDS[i]}"
+    if ((value)); then
+      # Bash splits `--option=value` into three words.
+      [[ "$word" == = ]] || value=0
+    elif ((level < ${#path[@]})); then
+      if ((level == 0)) && { [[ "$required" == *" $word "* ]] ||
+        { [[ "$optional" == *" $word "* ]] && [[ "${COMP_WORDS[i + 1]}" != -* ]]; }; }; then
+        value=1
+      else
+        [[ " ${path[level]} " == *" $word "* ]] && ((level++))
+      fi
+    elif ((operands)) || [[ "$word" != -* || "$word" == - ]]; then
+      ((count++))
+    elif [[ "$word" == -- ]]; then
+      operands=1
+    elif [[ "$options" == *" $word "* ]]; then
+      value=1
+    fi
+  done
+  ((level < ${#path[@]})) && count=-1
+  echo "$count"
+}
 # Copyright (c) Microsoft Corporation. All rights reserved.
 _copilot_config_context() {
   cfg_mode=read cfg_scope=user cfg_key='' cfg_position=0 cfg_literal=0
@@ -25,10 +59,10 @@ _copilot_config_context() {
     case "$cfg_stage" in
     root)
       case "$cfg_word" in
-      --interactive | -i | --prompt | -p | --model | --reasoning-effort | --effort | --context | --auto-tier | --fusion-tier | --agent | --name | -n | --session-id | --new-session-id | -C | --log-dir | --extension-sdk-path | --config-dir | --log-level | --save-trajectory-output | --prefer-version | --stream | --output-format | --add-dir | --attachment | --disable-mcp-server | --add-github-mcp-toolset | --add-github-mcp-tool | --plugin-dir | --additional-mcp-config | --mcp-github-auth | --additional-content-exclusion-policies | --max-autopilot-continues | --mode | --host | --port | --session-idle-timeout | --auth-token-env | --collect-debug-logs | --collect-debug-logs-output | --ahp-authenticate | --environment | --host-environment | --host-compute-id | --host-ahp-token | --host-ahp-listen | --host-directory | --dynamic-retrieval | --enable-mcp-server | --max-ai-credits | --usage-output-file) cfg_skip=required ;;
+      --interactive | -i | --prompt | -p | --decision | --choice | --model | --reasoning-effort | --effort | --context | --auto-tier | --fusion-tier | --agent | --name | -n | --session-id | --new-session-id | -C | --log-dir | --extension-sdk-path | --extension-preload | --config-dir | --log-level | --save-trajectory-output | --prefer-version | --stream | --output-format | --add-dir | --attachment | --disable-mcp-server | --add-github-mcp-toolset | --add-github-mcp-tool | --plugin-dir | --additional-mcp-config | --mcp-github-auth | --additional-content-exclusion-policies | --max-autopilot-continues | --mode | --host | --port | --session-idle-timeout | --auth-token-env | --collect-debug-logs | --collect-debug-logs-output | --ahp-authenticate | --environment | --host-environment | --host-compute-id | --host-ahp-token | --host-ahp-listen | --host-directory | --dynamic-retrieval | --enable-mcp-server | --max-ai-credits | --usage-output-file) cfg_skip=required ;;
       --resume | -r | --connect | --worktree | -w | --share | --allow-tool | --deny-tool | --available-tools | --excluded-tools | --secret-env-vars | --allow-url | --deny-url | --bash-env | --mouse | --ahp) cfg_skip=optional ;;
       --sync-session) cfg_skip="$cfg_word" ;;
-      --interactive=* | -i?* | --prompt=* | -p?* | --model=* | --reasoning-effort=* | --effort=* | --context=* | --auto-tier=* | --fusion-tier=* | --agent=* | --resume=* | -r?* | --name=* | -n?* | --session-id=* | --new-session-id=* | --connect=* | --worktree=* | -w?* | -C?* | --log-dir=* | --extension-sdk-path=* | --config-dir=* | --log-level=* | --save-trajectory-output=* | --prefer-version=* | --stream=* | --output-format=* | --share=* | --add-dir=* | --attachment=* | --disable-mcp-server=* | --add-github-mcp-toolset=* | --add-github-mcp-tool=* | --plugin-dir=* | --additional-mcp-config=* | --mcp-github-auth=* | --additional-content-exclusion-policies=* | --allow-tool=* | --deny-tool=* | --available-tools=* | --excluded-tools=* | --secret-env-vars=* | --allow-url=* | --deny-url=* | --max-autopilot-continues=* | --mode=* | --bash-env=* | --mouse=* | --host=* | --sync-session=* | --port=* | --session-idle-timeout=* | --auth-token-env=* | --collect-debug-logs=* | --collect-debug-logs-output=* | --ahp=* | --ahp-authenticate=* | --environment=* | --host-environment=* | --host-compute-id=* | --host-ahp-token=* | --host-ahp-listen=* | --host-directory=* | --dynamic-retrieval=* | --enable-mcp-server=* | --max-ai-credits=* | --usage-output-file=* | --version | -v | --fleet | --trust-folder | --silent | -s | --disable-client-telemetry | --enable-memory | --enable-reasoning-summaries | --continue | --cloud | --allow-all-tools | --allow-all-paths | --disallow-temp-dir | --banner | --screen-reader | --plain-diff | --share-gist | --disable-builtin-mcps | --enable-all-github-mcp-tools | --allow-all-mcp-server-instructions | --allow-all-urls | --allow-all | --yolo | --autopilot | --plan | --experimental | --show-timing | --server | --ui-server | --headless | --managed-server | --acp | --stdio | --disable-remote-sessions | --remote | --log-interactive-shells | --print-debug-info | --host-ahp | --host-ahp-disable-token | --host-allow-session-creation | --sandbox | --assisted-approval | --embedded-host | --no-custom-instructions | --no-auto-update | --no-ask-user | --no-color | --no-experimental | --no-bash-env | --no-mouse | --no-auto-login | --no-sandbox | --no-eager-powershell-resolution | --help | -h | --no-remote-export) ;;
+      --interactive=* | -i?* | --prompt=* | -p?* | --decision=* | --choice=* | --model=* | --reasoning-effort=* | --effort=* | --context=* | --auto-tier=* | --fusion-tier=* | --agent=* | --resume=* | -r?* | --name=* | -n?* | --session-id=* | --new-session-id=* | --connect=* | --worktree=* | -w?* | -C?* | --log-dir=* | --extension-sdk-path=* | --extension-preload=* | --config-dir=* | --log-level=* | --save-trajectory-output=* | --prefer-version=* | --stream=* | --output-format=* | --share=* | --add-dir=* | --attachment=* | --disable-mcp-server=* | --add-github-mcp-toolset=* | --add-github-mcp-tool=* | --plugin-dir=* | --additional-mcp-config=* | --mcp-github-auth=* | --additional-content-exclusion-policies=* | --allow-tool=* | --deny-tool=* | --available-tools=* | --excluded-tools=* | --secret-env-vars=* | --allow-url=* | --deny-url=* | --max-autopilot-continues=* | --mode=* | --bash-env=* | --mouse=* | --host=* | --sync-session=* | --port=* | --session-idle-timeout=* | --auth-token-env=* | --collect-debug-logs=* | --collect-debug-logs-output=* | --ahp=* | --ahp-authenticate=* | --environment=* | --host-environment=* | --host-compute-id=* | --host-ahp-token=* | --host-ahp-listen=* | --host-directory=* | --dynamic-retrieval=* | --enable-mcp-server=* | --max-ai-credits=* | --usage-output-file=* | --version | -v | --fleet | --trust-folder | --silent | -s | --disable-client-telemetry | --enable-memory | --enable-reasoning-summaries | --continue | --cloud | --multiplayer | --allow-all-tools | --allow-all-paths | --disallow-temp-dir | --banner | --screen-reader | --blind | --plain-diff | --share-gist | --disable-builtin-mcps | --enable-all-github-mcp-tools | --allow-all-mcp-server-instructions | --allow-all-urls | --allow-all | --yolo | --autopilot | --plan | --experimental | --show-timing | --server | --ui-server | --headless | --managed-server | --acp | --stdio | --disable-remote-sessions | --remote | --no-remote | --remote-export | --no-remote-export | --log-interactive-shells | --print-debug-info | --host-ahp | --host-ahp-disable-token | --host-allow-session-creation | --sandbox | --assisted-approval | --embedded-host | --no-custom-instructions | --no-auto-update | --no-ask-user | --no-color | --no-experimental | --no-bash-env | --no-mouse | --no-auto-login | --no-sandbox | --no-eager-powershell-resolution | --help | -h) ;;
       config) cfg_stage=args ;;
       *) return 1 ;;
       esac
@@ -74,9 +108,9 @@ _copilot_config_candidates() {
   cfg_values='' cfg_path='' cfg_list=''
   if [ "$cfg_position" = 0 ]; then
     case "$cfg_scope:$cfg_mode" in
-    user:remove) cfg_values='ahpEnvironment.acceptRemoteConnections ahpEnvironment.allowCreatingNewSessions ahpEnvironment.computeId ahpEnvironment.name ahpEnvironment.publishNewSessionsByDefault ahpEnvironment.requireConnectionBinding aiSecretDetection allowedUrls askUser assistedApprovalInstructions autoTier autoUpdate autoUpdatesChannel banner bannerStyle bashEnv beep beepOnSchedule commandHistoryMaxSize compactPaste companyAnnouncements connectors contextManagementTools contextTier continueOnAutoMode copyOnCodeBlockClick copyOnSelect customAgents.defaultLocalOnly defaultMode defaultPermissionMode deniedUrls disableAllHooks disabledHooks disabledMcpServers disabledSkills dynamicRetrieval.mcp dynamicRetrieval.skills editorMode effortLevel enableAllGithubMcpTools enabledMcpServers experimental extensions.disabledExtensions extensions.mode feature_flags.enabled footer.showAgent footer.showAiUsed footer.showBranch footer.showCiStatus footer.showCodeChanges footer.showContextWindow footer.showCustom footer.showDirectory footer.showModelEffort footer.showPullRequest footer.showQuota footer.showSandbox footer.showSchedules footer.showUsername footer.showYolo fusionTier githubMcpInsiders githubMcpTools githubMcpToolsets ide.autoConnect ide.codeProduct ide.openDiffOnEdit ignoredSkillsLocations imageGeneration imageGenerationWatermark includeCoAuthoredBy inlineImageLiveWindow inlineImages keepAlive memory mergeStrategy model modelProviderId mouse notifications pinnedPrompts planContextTier planEffortLevel planModel planModelProviderId powershellFlags proxyKerberosServicePrincipal proxyUrl remoteExport renderHexColors renderMarkdown respectGitignore sandbox.addCurrentWorkingDirectory sandbox.allowBypass sandbox.allowDevToolAccess sandbox.auth.gh sandbox.auth.git sandbox.credentials.envVars.*.injectHosts sandbox.enabled sandbox.sandboxExtensions sandbox.sandboxLspServers sandbox.sandboxMcpServers sandbox.userPolicy.filesystem.deniedPaths sandbox.userPolicy.filesystem.enumeratePaths sandbox.userPolicy.filesystem.readonlyPaths sandbox.userPolicy.filesystem.readwritePaths sandbox.userPolicy.network.allowedHosts sandbox.userPolicy.network.allowLocalNetwork sandbox.userPolicy.network.allowOutbound sandbox.userPolicy.network.blockedHosts sandbox.userPolicy.network.proxy.url sandbox.userPolicy.network.proxy.username screenReader scrollbar sessionManagementTools.close sessionManagementTools.create sessionManagementTools.enabled sessionManagementTools.list sessionManagementTools.message sessionManagementTools.scope showReasoning showTimestamps showToolDurations sidebar.accentActiveSession sidebar.coloredHints sidebar.ctrlCClosesSession sidebar.enabled sidebar.exitClosesSession sidebar.hoverFocus sidebar.showCloseButton sidebar.showHeaderButtons sidebar.showResumableSessions skillDirectories statusLine.padding statusLine.refreshInterval statusLine.type stayInAutopilot stream subagents.contextManagementTools subagents.maxConcurrency subagents.maxDepth tabs.enabled tabs.hide tabs.sort taskbarPresence terminalNotifications terminalProgress theme toolSearch updateTerminalTitle voice.selectedDevice.name voice.selectedDevice.occurrence workflows.logPhaseNames workflows.maxConcurrentRuns worktreeBaseRef worktreePathTemplate' ;;
+    user:remove) cfg_values='ahpEnvironment.acceptRemoteConnections ahpEnvironment.allowCreatingNewSessions ahpEnvironment.computeId ahpEnvironment.name ahpEnvironment.publishNewSessionsByDefault ahpEnvironment.requireConnectionBinding aiSecretDetection allowedUrls askUser assistedApprovalInstructions assistedApprovalShareFeedback autoTier autoUpdate autoUpdatesChannel banner bannerStyle bashEnv beep beepOnSchedule commandHistoryMaxSize compactPaste companyAnnouncements connectors contextManagementTools contextTier continueOnAutoMode copyOnCodeBlockClick copyOnSelect customAgents.defaultLocalOnly defaultMode defaultPermissionMode deniedUrls disableAllHooks disabledHooks disabledMcpServers disabledSkills dynamicRetrieval.mcp dynamicRetrieval.skills editorMode effortLevel enableAllGithubMcpTools enabledMcpServers experimental extensions.disabledExtensions extensions.enabled extensions.mode feature_flags.enabled footer.showAgent footer.showAiUsed footer.showBranch footer.showCiStatus footer.showCodeChanges footer.showContextWindow footer.showCustom footer.showDirectory footer.showModelEffort footer.showPullRequest footer.showQuota footer.showSandbox footer.showSchedules footer.showUsername footer.showYolo fusionTier githubMcpInsiders githubMcpTools githubMcpToolsets ide.autoConnect ide.codeProduct ide.openDiffOnEdit ignoredSkillsLocations imageGeneration imageGenerationWatermark includeCoAuthoredBy inlineImageLiveWindow inlineImages keepAlive memory mergeStrategy model modelProviderId mouse notifications pinnedPrompts planContextTier planEffortLevel planModel planModelProviderId powershellFlags programmaticToolCalling proxyKerberosServicePrincipal proxyUrl reasoningSummary remoteExport renderHexColors renderMarkdown respectGitignore sandbox.addCurrentWorkingDirectory sandbox.allowBypass sandbox.allowDevToolAccess sandbox.auth.gh sandbox.auth.git sandbox.computerUseBypass sandbox.credentials.envVars.*.injectHosts sandbox.enabled sandbox.sandboxExtensions sandbox.sandboxLspServers sandbox.sandboxMcpServers sandbox.userPolicy.capabilities sandbox.userPolicy.filesystem.deniedPaths sandbox.userPolicy.filesystem.enumeratePaths sandbox.userPolicy.filesystem.platforms.linux.deniedPaths sandbox.userPolicy.filesystem.platforms.linux.enumeratePaths sandbox.userPolicy.filesystem.platforms.linux.readonlyPaths sandbox.userPolicy.filesystem.platforms.linux.readwritePaths sandbox.userPolicy.filesystem.platforms.macos.deniedPaths sandbox.userPolicy.filesystem.platforms.macos.enumeratePaths sandbox.userPolicy.filesystem.platforms.macos.readonlyPaths sandbox.userPolicy.filesystem.platforms.macos.readwritePaths sandbox.userPolicy.filesystem.platforms.windows.deniedPaths sandbox.userPolicy.filesystem.platforms.windows.enumeratePaths sandbox.userPolicy.filesystem.platforms.windows.readonlyPaths sandbox.userPolicy.filesystem.platforms.windows.readwritePaths sandbox.userPolicy.filesystem.readonlyPaths sandbox.userPolicy.filesystem.readwritePaths sandbox.userPolicy.network.allowedHosts sandbox.userPolicy.network.allowLocalNetwork sandbox.userPolicy.network.allowOutbound sandbox.userPolicy.network.blockedHosts sandbox.userPolicy.network.extraCaCertificates sandbox.userPolicy.network.proxy.url sandbox.userPolicy.network.proxy.username sandbox.userPolicy.seatbelt.extraMachLookups sandbox.userPolicy.seatbelt.extraMachRegisters screenReader scrollbar sessionDirectoryTool sessionManagementTools.close sessionManagementTools.create sessionManagementTools.enabled sessionManagementTools.list sessionManagementTools.message sessionManagementTools.scope showReasoning showTimelineTimestamps showTimestamps showToolDurations sidebar.accentActiveSession sidebar.coloredHints sidebar.ctrlCClosesSession sidebar.enabled sidebar.exitClosesSession sidebar.hoverFocus sidebar.showCloseButton sidebar.showHeaderButtons sidebar.showResumableSessions skillDirectories statusLine.padding statusLine.refreshInterval statusLine.type stayInAutopilot stream subagents.contextManagementTools subagents.maxConcurrency subagents.maxDepth tabs.enabled tabs.hide tabs.sort taskbarPresence terminalNotifications terminalProgress theme timelineExpansion toolSearch transparentBackground updateTerminalTitle voice.language voice.selectedDevice.name voice.selectedDevice.occurrence workflows.logPhaseNames workflows.maxConcurrentRuns worktreeBaseRef worktreePathTemplate' ;;
     repo:remove) cfg_values='autoTier companyAnnouncements contextTier deniedUrls disableAllHooks disabledMcpServers disabledSkills effortLevel includeCoAuthoredBy mergeStrategy model modelProviderId respectGitignore skillDirectories' ;;
-    *:read) cfg_values='ahpEnvironment.acceptRemoteConnections ahpEnvironment.allowCreatingNewSessions ahpEnvironment.computeId ahpEnvironment.name ahpEnvironment.publishNewSessionsByDefault ahpEnvironment.requireConnectionBinding aiSecretDetection allowedUrls askUser assistedApprovalInstructions autoTier autoUpdate autoUpdatesChannel banner bannerStyle bashEnv beep beepOnSchedule builtInAgents.rubberDuck builtInAgents.rubberDuckAutoInvoke commandHistoryMaxSize compactPaste companyAnnouncements connectors contextManagementTools contextTier continueOnAutoMode copilotUrl copyOnCodeBlockClick copyOnSelect customAgents.defaultLocalOnly defaultMode defaultPermissionMode deniedUrls disableAllHooks disabledHooks disabledMcpServers disabledSkills dynamicRetrieval.mcp dynamicRetrieval.skills editorMode effortLevel enableAllGithubMcpTools enabledMcpServers experimental extensions.disabledExtensions extensions.mode feature_flags.enabled footer.showAgent footer.showAiUsed footer.showBranch footer.showCiStatus footer.showCodeChanges footer.showContextWindow footer.showCustom footer.showDirectory footer.showModelEffort footer.showPullRequest footer.showQuota footer.showSandbox footer.showSchedules footer.showUsername footer.showYolo fusionTier githubMcpInsiders githubMcpTools githubMcpToolsets ide.autoConnect ide.codeProduct ide.openDiffOnEdit ignoredSkillsLocations imageGeneration imageGenerationWatermark includeCoAuthoredBy inlineImageLiveWindow inlineImages keepAlive logLevel memory mergeStrategy model modelProviderId mouse notifications permissions.disableBypassPermissionsMode pinnedPrompts planContextTier planEffortLevel planModel planModelProviderId powershellFlags proxyKerberosServicePrincipal proxyUrl remoteExport remoteSessions renderHexColors renderMarkdown respectGitignore sandbox.addCurrentWorkingDirectory sandbox.allowBypass sandbox.allowDevToolAccess sandbox.auth.gh sandbox.auth.git sandbox.credentials.envVars.*.injectHosts sandbox.enabled sandbox.sandboxExtensions sandbox.sandboxLspServers sandbox.sandboxMcpServers sandbox.userPolicy.experimental.seatbelt.keychainAccess sandbox.userPolicy.filesystem.deniedPaths sandbox.userPolicy.filesystem.enumeratePaths sandbox.userPolicy.filesystem.readonlyPaths sandbox.userPolicy.filesystem.readwritePaths sandbox.userPolicy.network.allowedHosts sandbox.userPolicy.network.allowLocalNetwork sandbox.userPolicy.network.allowOutbound sandbox.userPolicy.network.blockedHosts sandbox.userPolicy.network.proxy.password sandbox.userPolicy.network.proxy.url sandbox.userPolicy.network.proxy.username sandbox.userPolicy.seatbelt.keychainAccess screenReader scrollbar sessionManagementTools.close sessionManagementTools.create sessionManagementTools.enabled sessionManagementTools.list sessionManagementTools.message sessionManagementTools.scope shellShortcut showReasoning showTimestamps showTipsOnStartup showToolDurations sidebar.accentActiveSession sidebar.coloredHints sidebar.ctrlCClosesSession sidebar.enabled sidebar.exitClosesSession sidebar.hoverFocus sidebar.showCloseButton sidebar.showHeaderButtons sidebar.showResumableSessions skillDirectories statusLine.command statusLine.padding statusLine.refreshInterval statusLine.type stayInAutopilot storeTokenPlaintext stream streamerMode subagents.contextManagementTools subagents.disabledSubagents subagents.maxConcurrency subagents.maxDepth tabs.enabled tabs.hide tabs.sort taskbarPresence telemetry.capture.identity telemetry.capture.policyDetail telemetry.capture.prompts telemetry.capture.responses telemetry.capture.toolArguments telemetry.capture.toolOutput telemetry.captureContent terminalNotifications terminalProgress theme toolSearch updateTerminalTitle voice.enabled voice.selectedDevice.name voice.selectedDevice.occurrence voice.selectedModel workflows.defaultLimits.maxAiCredits workflows.defaultLimits.maxConcurrentSubagents workflows.defaultLimits.maxTotalSubagents workflows.defaultLimits.timeoutSeconds workflows.logPhaseNames workflows.maxConcurrentRuns worktreeBaseRef worktreePathTemplate' ;;
+    *:read) cfg_values='ahpEnvironment.acceptRemoteConnections ahpEnvironment.allowCreatingNewSessions ahpEnvironment.computeId ahpEnvironment.name ahpEnvironment.publishNewSessionsByDefault ahpEnvironment.requireConnectionBinding aiSecretDetection allowedUrls askUser assistedApprovalInstructions assistedApprovalShareFeedback autoTier autoUpdate autoUpdatesChannel banner bannerStyle bashEnv beep beepOnSchedule builtInAgents.rubberDuck builtInAgents.rubberDuckAutoInvoke commandHistoryMaxSize compactPaste companyAnnouncements connectors contextManagementTools contextTier continueOnAutoMode copilotUrl copyOnCodeBlockClick copyOnSelect customAgents.defaultLocalOnly defaultMode defaultPermissionMode deniedUrls disableAllHooks disabledHooks disabledMcpServers disabledSkills dynamicRetrieval.mcp dynamicRetrieval.skills editorMode effortLevel enableAllGithubMcpTools enabledMcpServers experimental extensions.disabledExtensions extensions.enabled extensions.mode feature_flags.enabled footer.showAgent footer.showAiUsed footer.showBranch footer.showCiStatus footer.showCodeChanges footer.showContextWindow footer.showCustom footer.showDirectory footer.showModelEffort footer.showPullRequest footer.showQuota footer.showSandbox footer.showSchedules footer.showUsername footer.showYolo fusionTier githubMcpInsiders githubMcpTools githubMcpToolsets ide.autoConnect ide.codeProduct ide.openDiffOnEdit ignoredSkillsLocations imageGeneration imageGenerationWatermark includeCoAuthoredBy inlineImageLiveWindow inlineImages keepAlive logLevel memory mergeStrategy model modelProviderId mouse notifications permissions.disableBypassPermissionsMode pinnedPrompts planContextTier planEffortLevel planModel planModelProviderId powershellFlags programmaticToolCalling proxyKerberosServicePrincipal proxyUrl reasoningSummary remoteExport remoteSessions renderHexColors renderMarkdown respectGitignore sandbox.addCurrentWorkingDirectory sandbox.allowBypass sandbox.allowDevToolAccess sandbox.auth.gh sandbox.auth.git sandbox.computerUseBypass sandbox.credentials.envVars.*.injectHosts sandbox.enabled sandbox.sandboxExtensions sandbox.sandboxLspServers sandbox.sandboxMcpServers sandbox.userPolicy.capabilities sandbox.userPolicy.experimental.seatbelt.keychainAccess sandbox.userPolicy.filesystem.deniedPaths sandbox.userPolicy.filesystem.enumeratePaths sandbox.userPolicy.filesystem.platforms.linux.deniedPaths sandbox.userPolicy.filesystem.platforms.linux.enumeratePaths sandbox.userPolicy.filesystem.platforms.linux.readonlyPaths sandbox.userPolicy.filesystem.platforms.linux.readwritePaths sandbox.userPolicy.filesystem.platforms.macos.deniedPaths sandbox.userPolicy.filesystem.platforms.macos.enumeratePaths sandbox.userPolicy.filesystem.platforms.macos.readonlyPaths sandbox.userPolicy.filesystem.platforms.macos.readwritePaths sandbox.userPolicy.filesystem.platforms.windows.deniedPaths sandbox.userPolicy.filesystem.platforms.windows.enumeratePaths sandbox.userPolicy.filesystem.platforms.windows.readonlyPaths sandbox.userPolicy.filesystem.platforms.windows.readwritePaths sandbox.userPolicy.filesystem.readonlyPaths sandbox.userPolicy.filesystem.readwritePaths sandbox.userPolicy.network.allowedHosts sandbox.userPolicy.network.allowLocalNetwork sandbox.userPolicy.network.allowOutbound sandbox.userPolicy.network.blockedHosts sandbox.userPolicy.network.extraCaCertificates sandbox.userPolicy.network.proxy.password sandbox.userPolicy.network.proxy.url sandbox.userPolicy.network.proxy.username sandbox.userPolicy.seatbelt.extraMachLookups sandbox.userPolicy.seatbelt.extraMachRegisters sandbox.userPolicy.seatbelt.keychainAccess screenReader scrollbar sessionDirectoryTool sessionManagementTools.close sessionManagementTools.create sessionManagementTools.enabled sessionManagementTools.list sessionManagementTools.message sessionManagementTools.scope shellShortcut showReasoning showTimelineTimestamps showTimestamps showTipsOnStartup showToolDurations sidebar.accentActiveSession sidebar.coloredHints sidebar.ctrlCClosesSession sidebar.enabled sidebar.exitClosesSession sidebar.hoverFocus sidebar.showCloseButton sidebar.showHeaderButtons sidebar.showResumableSessions skillDirectories statusLine.command statusLine.padding statusLine.refreshInterval statusLine.type stayInAutopilot storeTokenPlaintext stream streamerMode subagents.contextManagementTools subagents.disabledSubagents subagents.maxConcurrency subagents.maxDepth tabs.enabled tabs.hide tabs.sort taskbarPresence telemetry.capture.identity telemetry.capture.policyDetail telemetry.capture.prompts telemetry.capture.responses telemetry.capture.toolArguments telemetry.capture.toolOutput telemetry.captureContent terminalNotifications terminalProgress theme timelineExpansion toolSearch transparentBackground updateTerminalTitle voice.enabled voice.language voice.selectedDevice.name voice.selectedDevice.occurrence voice.selectedModel workflows.defaultLimits.maxAiCredits workflows.defaultLimits.maxConcurrentSubagents workflows.defaultLimits.maxTotalSubagents workflows.defaultLimits.timeoutSeconds workflows.logPhaseNames workflows.maxConcurrentRuns worktreeBaseRef worktreePathTemplate' ;;
     esac
     return
   fi
@@ -93,6 +127,7 @@ _copilot_config_candidates() {
   'user:allowedUrls') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:askUser') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:assistedApprovalInstructions') cfg_values='' cfg_path='' cfg_list='' ;;
+  'user:assistedApprovalShareFeedback') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:autoTier' | 'repo:autoTier') cfg_values='efficiency balance intelligence' cfg_path='' cfg_list='' ;;
   'user:autoUpdate') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:autoUpdatesChannel') cfg_values='stable prerelease' cfg_path='' cfg_list='' ;;
@@ -126,6 +161,7 @@ _copilot_config_candidates() {
   'user:enabledMcpServers') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:experimental') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:extensions.disabledExtensions') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:extensions.enabled') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:extensions.mode') cfg_values='disabled load_only load_and_augment' cfg_path='' cfg_list='' ;;
   'user:feature_flags.enabled') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:footer.showAgent') cfg_values='true false' cfg_path='' cfg_list='' ;;
@@ -169,8 +205,10 @@ _copilot_config_candidates() {
   'user:planModel') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:planModelProviderId') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:powershellFlags') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:programmaticToolCalling') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:proxyKerberosServicePrincipal') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:proxyUrl') cfg_values='' cfg_path='' cfg_list='' ;;
+  'user:reasoningSummary') cfg_values='auto none concise detailed' cfg_path='' cfg_list='' ;;
   'user:remoteExport') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:renderHexColors') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:renderMarkdown') cfg_values='true false' cfg_path='' cfg_list='' ;;
@@ -180,23 +218,41 @@ _copilot_config_candidates() {
   'user:sandbox.allowDevToolAccess') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.auth.gh') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.auth.git') cfg_values='true false' cfg_path='' cfg_list='' ;;
+  'user:sandbox.computerUseBypass') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.credentials.envVars.*.injectHosts') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:sandbox.enabled') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.sandboxExtensions') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.sandboxLspServers') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.sandboxMcpServers') cfg_values='true false' cfg_path='' cfg_list='' ;;
+  'user:sandbox.userPolicy.capabilities') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:sandbox.userPolicy.filesystem.deniedPaths') cfg_values='' cfg_path='file' cfg_list='yes' ;;
   'user:sandbox.userPolicy.filesystem.enumeratePaths') cfg_values='' cfg_path='directory' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.linux.deniedPaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.linux.enumeratePaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.linux.readonlyPaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.linux.readwritePaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.macos.deniedPaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.macos.enumeratePaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.macos.readonlyPaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.macos.readwritePaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.windows.deniedPaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.windows.enumeratePaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.windows.readonlyPaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.filesystem.platforms.windows.readwritePaths') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:sandbox.userPolicy.filesystem.readonlyPaths') cfg_values='' cfg_path='file' cfg_list='yes' ;;
   'user:sandbox.userPolicy.filesystem.readwritePaths') cfg_values='' cfg_path='file' cfg_list='yes' ;;
   'user:sandbox.userPolicy.network.allowedHosts') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:sandbox.userPolicy.network.allowLocalNetwork') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.userPolicy.network.allowOutbound') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sandbox.userPolicy.network.blockedHosts') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.network.extraCaCertificates') cfg_values='' cfg_path='file' cfg_list='yes' ;;
   'user:sandbox.userPolicy.network.proxy.url') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:sandbox.userPolicy.network.proxy.username') cfg_values='' cfg_path='' cfg_list='' ;;
+  'user:sandbox.userPolicy.seatbelt.extraMachLookups') cfg_values='' cfg_path='' cfg_list='yes' ;;
+  'user:sandbox.userPolicy.seatbelt.extraMachRegisters') cfg_values='' cfg_path='' cfg_list='yes' ;;
   'user:screenReader') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:scrollbar') cfg_values='true false' cfg_path='' cfg_list='' ;;
+  'user:sessionDirectoryTool') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sessionManagementTools.close') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sessionManagementTools.create') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sessionManagementTools.enabled') cfg_values='true false' cfg_path='' cfg_list='' ;;
@@ -204,6 +260,7 @@ _copilot_config_candidates() {
   'user:sessionManagementTools.message') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sessionManagementTools.scope') cfg_values='all in-process' cfg_path='' cfg_list='' ;;
   'user:showReasoning') cfg_values='true false' cfg_path='' cfg_list='' ;;
+  'user:showTimelineTimestamps') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:showTimestamps') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:showToolDurations') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:sidebar.accentActiveSession') cfg_values='true false' cfg_path='' cfg_list='' ;;
@@ -231,8 +288,11 @@ _copilot_config_candidates() {
   'user:terminalNotifications') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:terminalProgress') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:theme') cfg_values='default github dim high-contrast colorblind' cfg_path='' cfg_list='' ;;
+  'user:timelineExpansion') cfg_values='collapsed groups details' cfg_path='' cfg_list='' ;;
   'user:toolSearch') cfg_values='true false' cfg_path='' cfg_list='' ;;
+  'user:transparentBackground') cfg_values='true false' cfg_path='' cfg_list='' ;;
   'user:updateTerminalTitle') cfg_values='true false' cfg_path='' cfg_list='' ;;
+  'user:voice.language') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:voice.selectedDevice.name') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:voice.selectedDevice.occurrence') cfg_values='' cfg_path='' cfg_list='' ;;
   'user:workflows.logPhaseNames') cfg_values='true false' cfg_path='' cfg_list='' ;;
@@ -362,6 +422,9 @@ _copilot() {
     copilot,help)
       cmd="copilot__subcmd__help"
       ;;
+    copilot,host)
+      cmd="copilot__subcmd__host"
+      ;;
     copilot,init)
       cmd="copilot__subcmd__init"
       ;;
@@ -403,6 +466,21 @@ _copilot() {
       ;;
     copilot,workflow)
       cmd="copilot__subcmd__workflow"
+      ;;
+    copilot__subcmd__host,install)
+      cmd="copilot__subcmd__host__subcmd__install"
+      ;;
+    copilot__subcmd__host,resolve)
+      cmd="copilot__subcmd__host__subcmd__resolve"
+      ;;
+    copilot__subcmd__host,start)
+      cmd="copilot__subcmd__host__subcmd__start"
+      ;;
+    copilot__subcmd__host,status)
+      cmd="copilot__subcmd__host__subcmd__status"
+      ;;
+    copilot__subcmd__host,stop)
+      cmd="copilot__subcmd__host__subcmd__stop"
       ;;
     copilot__subcmd__instruction,list)
       cmd="copilot__subcmd__instruction__subcmd__list"
@@ -488,6 +566,9 @@ _copilot() {
     copilot__subcmd__sessions,import)
       cmd="copilot__subcmd__sessions__subcmd__import"
       ;;
+    copilot__subcmd__sessions,list)
+      cmd="copilot__subcmd__sessions__subcmd__list"
+      ;;
     copilot__subcmd__skill,add)
       cmd="copilot__subcmd__skill__subcmd__add"
       ;;
@@ -513,7 +594,7 @@ _copilot() {
 
   case "${cmd}" in
   copilot)
-    opts="-v -i -p -s -r -n -w -C -h --version --interactive --fleet --prompt --trust-folder --silent --disable-client-telemetry --enable-memory --model --reasoning-effort --context --auto-tier --enable-reasoning-summaries --agent --resume --continue --name --session-id --new-session-id --connect --cloud --worktree --allow-all-tools --allow-all-paths --disallow-temp-dir --banner --screen-reader --plain-diff --log-dir --extension-sdk-path --config-dir --log-level --save-trajectory-output --prefer-version --stream --output-format --share --share-gist --add-dir --attachment --disable-mcp-server --disable-builtin-mcps --enable-all-github-mcp-tools --add-github-mcp-toolset --add-github-mcp-tool --plugin-dir --additional-mcp-config --mcp-github-auth --allow-all-mcp-server-instructions --additional-content-exclusion-policies --allow-tool --deny-tool --available-tools --excluded-tools --secret-env-vars --allow-url --deny-url --allow-all-urls --allow-all --yolo --max-autopilot-continues --mode --autopilot --plan --experimental --bash-env --mouse --show-timing --server --ui-server --headless --managed-server --acp --stdio --host --disable-remote-sessions --sync-session --port --session-idle-timeout --auth-token-env --log-interactive-shells --print-debug-info --collect-debug-logs --collect-debug-logs-output --ahp --ahp-authenticate --environment --host-environment --host-compute-id --host-ahp --host-ahp-token --host-ahp-disable-token --host-ahp-listen --host-directory --host-allow-session-creation --sandbox --dynamic-retrieval --enable-mcp-server --max-ai-credits --assisted-approval --embedded-host --usage-output-file --no-custom-instructions --no-auto-update --no-ask-user --no-color --no-experimental --no-bash-env --no-mouse --no-auto-login --no-sandbox --no-eager-powershell-resolution --help app login help init config update version workflow sessions memories plugin mcp skill instruction lsp sandbox taskbar-selftest completion"
+    opts="-v -i -p -s -r -n -w -C -h --version --interactive --fleet --prompt --decision --choice --trust-folder --silent --disable-client-telemetry --enable-memory --model --reasoning-effort --context --auto-tier --enable-reasoning-summaries --agent --resume --continue --name --session-id --new-session-id --connect --cloud --multiplayer --worktree --allow-all-tools --allow-all-paths --disallow-temp-dir --banner --screen-reader --blind --plain-diff --log-dir --extension-sdk-path --extension-preload --config-dir --log-level --save-trajectory-output --prefer-version --stream --output-format --share --share-gist --add-dir --attachment --disable-mcp-server --disable-builtin-mcps --enable-all-github-mcp-tools --add-github-mcp-toolset --add-github-mcp-tool --plugin-dir --additional-mcp-config --mcp-github-auth --allow-all-mcp-server-instructions --additional-content-exclusion-policies --allow-tool --deny-tool --available-tools --excluded-tools --secret-env-vars --allow-url --deny-url --allow-all-urls --allow-all --yolo --max-autopilot-continues --mode --autopilot --plan --experimental --bash-env --mouse --show-timing --server --ui-server --headless --managed-server --acp --stdio --host --disable-remote-sessions --sync-session --port --session-idle-timeout --auth-token-env --log-interactive-shells --print-debug-info --collect-debug-logs --collect-debug-logs-output --ahp --ahp-authenticate --environment --host-environment --host-compute-id --host-ahp --host-ahp-token --host-ahp-disable-token --host-ahp-listen --host-directory --host-allow-session-creation --sandbox --dynamic-retrieval --enable-mcp-server --max-ai-credits --assisted-approval --embedded-host --usage-output-file --no-custom-instructions --no-auto-update --no-ask-user --no-color --no-experimental --no-bash-env --no-mouse --no-auto-login --no-sandbox --no-eager-powershell-resolution --help host app login help init config update version workflow sessions memories plugin mcp skill instruction lsp sandbox taskbar-selftest completion"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -535,8 +616,16 @@ _copilot() {
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
       ;;
+    --decision)
+      COMPREPLY=($(compgen -W "boolean choice" -- "${cur}"))
+      return 0
+      ;;
+    --choice)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
     --model)
-      COMPREPLY=($(compgen -W "auto fusion claude-sonnet-5.5 claude-sonnet-5 claude-fable-5.2 claude-fable-5.1 claude-fable-5 claude-opus-5.5 claude-opus-5 claude-opus-4.8 claude-opus-4.8-fast claude-sonnet-4.6 claude-haiku-5.5 claude-haiku-4.5 gpt-6.2-sol gpt-6.2-astra gpt-6.1-sol gpt-6.1-terra gpt-6-sol gpt-6-luna gpt-6-astra gpt-5.6-sol gpt-5.6-terra gpt-5.6-luna gpt-5.3-codex mai-code-1.1-flash gemini-4-carbon gemini-4-argon gemini-3.8-flash grok-4.7 grok-4.6 kimi-k3" -- "${cur}"))
+      COMPREPLY=($(compgen -W "auto fusion claude-sonnet-5.5 claude-sonnet-5 claude-fable-5.2 claude-fable-5.1 claude-opus-5.5 claude-opus-4.8 claude-sonnet-4.6 claude-haiku-5.5 claude-haiku-4.5 gpt-6.3-astra gpt-6.2-sol gpt-6.2-astra gpt-6.1-sol gpt-6.1-terra gpt-6-sol gpt-6-luna gpt-6-astra gpt-5.6-sol gpt-5.6-luna gpt-5.3-codex mai-code-2 mai-code-2-flash mai-code-1.1-flash gemini-4-neon gemini-4-hydrogen gemini-4-carbon grok-4.7 kimi-k3.1-pro kimi-k3 claude-mythos-5 claude-mythos-5.1 claude-mythos-5.2" -- "${cur}"))
       return 0
       ;;
     --reasoning-effort)
@@ -604,6 +693,10 @@ _copilot() {
       return 0
       ;;
     --extension-sdk-path)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --extension-preload)
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
       ;;
@@ -823,6 +916,10 @@ _copilot() {
       COMPREPLY=()
       ;;
     esac
+    case "$(_copilot_typed_positionals 'completion' --)" in
+    0) ;;
+    *) opts="-h --help" ;;
+    esac
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
@@ -843,6 +940,110 @@ _copilot() {
   copilot__subcmd__help)
     opts="-h --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__host)
+    opts="-h --help status resolve start stop install"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__host__subcmd__install)
+    opts="-h --json --directory --binary --sha256 --install-prefix --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --directory)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --binary)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --sha256)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --install-prefix)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__host__subcmd__resolve)
+    opts="-h --json --start-if-needed --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__host__subcmd__start)
+    opts="-h --json --directory --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --directory)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__host__subcmd__status)
+    opts="-h --json --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__host__subcmd__stop)
+    opts="-h --json --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
@@ -1477,7 +1678,7 @@ _copilot() {
     return 0
     ;;
   copilot__subcmd__sessions)
-    opts="-h --help import"
+    opts="-h --help import list"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1506,6 +1707,32 @@ _copilot() {
       return 0
       ;;
     --name)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  copilot__subcmd__sessions__subcmd__list)
+    opts="-h --local --remote --json --cwd --repo --limit --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --cwd)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --repo)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --limit)
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
       ;;
@@ -1644,6 +1871,10 @@ _copilot() {
     *)
       COMPREPLY=()
       ;;
+    esac
+    case "$(_copilot_typed_positionals 'update' --)" in
+    0) ;;
+    *) opts="-h --help" ;;
     esac
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0

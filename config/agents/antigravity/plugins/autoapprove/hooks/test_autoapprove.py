@@ -72,20 +72,31 @@ class DetectionTest(unittest.TestCase):
         self.assertFalse(aa.subagent_pending(DIALOG))
 
     def test_subagent_question_and_transcript_mentions_are_ignored(self):
-        self.assertFalse(aa.subagent_pending(SUBAGENT_ALERT.replace("needs approval for Bash", "has a question")))
-        self.assertFalse(aa.subagent_pending("self needs approval for Bash\nctrl+k approve · alt+j manage\n"))
-
+        self.assertFalse(
+            aa.subagent_pending(
+                SUBAGENT_ALERT.replace("needs approval for Bash", "has a question")
+            )
+        )
+        self.assertFalse(
+            aa.subagent_pending(
+                "self needs approval for Bash\nctrl+k approve · alt+j manage\n"
+            )
+        )
 
     def test_next_subagent_alert_differs_from_the_answered_one(self):
         nxt = SUBAGENT_ALERT.replace("date > stamp.txt", "ls")
         self.assertNotEqual(aa.subagent_alert(SUBAGENT_ALERT), aa.subagent_alert(nxt))
-        self.assertEqual(aa.subagent_alert(SUBAGENT_ALERT), aa.subagent_alert(SUBAGENT_ALERT))
+        self.assertEqual(
+            aa.subagent_alert(SUBAGENT_ALERT), aa.subagent_alert(SUBAGENT_ALERT)
+        )
 
 
 class ControlTest(unittest.TestCase):
     def test_watchers_finds_old_and_new_scripts_by_pane(self):
         procs = [
-            subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", script, "w0:p0"])
+            subprocess.Popen(
+                [sys.executable, "-c", "import time; time.sleep(30)", script, "w0:p0"]
+            )
             for script in ("/x/agy-autoapprove.py", "/x/autoapprove.py")
         ]
         try:
@@ -101,11 +112,13 @@ class ControlTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             agy = Path(d) / "agy"
             agy.write_text(
-                f'#!/bin/sh\necho $$\nPYTHONPATH={HERE} {sys.executable} -c '
+                f"#!/bin/sh\necho $$\nPYTHONPATH={HERE} {sys.executable} -c "
                 '"import autoapprove; print(autoapprove.agy_ancestor())"\n'
             )
             agy.chmod(0o755)
-            shell_pid, found = subprocess.run([str(agy)], capture_output=True, text=True).stdout.split()
+            shell_pid, found = subprocess.run(
+                [str(agy)], capture_output=True, text=True
+            ).stdout.split()
         self.assertEqual(shell_pid, found)
 
 
@@ -114,7 +127,9 @@ class TmuxWatcherTest(unittest.TestCase):
     env = None
 
     def tmux(self, *args):
-        return subprocess.run(["tmux", *args], env=self.env, capture_output=True, text=True)
+        return subprocess.run(
+            ["tmux", *args], env=self.env, capture_output=True, text=True
+        )
 
     def test_answers_menu_once_and_exits_with_agy(self):
         with tempfile.TemporaryDirectory() as d:
@@ -124,22 +139,53 @@ class TmuxWatcherTest(unittest.TestCase):
             screen.write_text(DIALOG)
             # Fake agy: show the dialog, read one key, then clear it after a slow redraw.
             fake = f"cat {screen}; read -rsn1 k; sleep 2; clear; echo GOT:$k; sleep 30"
-            self.tmux("new-session", "-d", "-s", "t", "-x", "120", "-y", "20", "bash", "-c", fake)
+            self.tmux(
+                "new-session",
+                "-d",
+                "-s",
+                "t",
+                "-x",
+                "120",
+                "-y",
+                "20",
+                "bash",
+                "-c",
+                fake,
+            )
             watcher = agy = None
             try:
-                pane = self.tmux("display-message", "-p", "-t", "t", "#{pane_id}").stdout.strip()
+                pane = self.tmux(
+                    "display-message", "-p", "-t", "t", "#{pane_id}"
+                ).stdout.strip()
                 agy = subprocess.Popen(["sleep", "30"])
                 log = Path(d) / "log"
                 watcher = subprocess.Popen(
-                    [sys.executable, str(HERE / "autoapprove.py"), "watch", pane, "--tmux",
-                     "--until-pid", str(agy.pid), "--log", str(log), "--poll", "0.2"],
-                    env=env, stdout=subprocess.DEVNULL,
+                    [
+                        sys.executable,
+                        str(HERE / "autoapprove.py"),
+                        "watch",
+                        pane,
+                        "--tmux",
+                        "--until-pid",
+                        str(agy.pid),
+                        "--log",
+                        str(log),
+                        "--poll",
+                        "0.2",
+                    ],
+                    env=env,
+                    stdout=subprocess.DEVNULL,
                 )
                 deadline = time.time() + 10
-                while "GOT:" not in self.tmux("capture-pane", "-p", "-t", pane).stdout and time.time() < deadline:
+                while (
+                    "GOT:" not in self.tmux("capture-pane", "-p", "-t", pane).stdout
+                    and time.time() < deadline
+                ):
                     time.sleep(0.2)
                 time.sleep(1)  # a second answer would land here
-                self.assertIn("GOT:2", self.tmux("capture-pane", "-p", "-t", pane).stdout)
+                self.assertIn(
+                    "GOT:2", self.tmux("capture-pane", "-p", "-t", pane).stdout
+                )
                 self.assertEqual(log.read_text().count("send-keys"), 1)
 
                 agy.kill()

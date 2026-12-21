@@ -8,6 +8,7 @@ supported files into each agent's normal home directory.
 | --- | --- | --- |
 | Codex | `codex/config.toml` | `~/.codex/config.toml` |
 | Claude Code | `claude/settings.json` | `~/.claude/settings.json` |
+| All | `comments/` (`strip-comments install` writes each agent's hooks) | `~/.local/bin/strip-comments` |
 | Antigravity | `antigravity/plugins/compaction-gate/` | `~/.gemini/config/plugins/compaction-gate` |
 | Antigravity | `antigravity/plugins/autoapprove/` | `~/.gemini/config/plugins/autoapprove` |
 | Pi | `pi/settings.json`, `pi/keybindings.json` | `~/.pi/agent/` |

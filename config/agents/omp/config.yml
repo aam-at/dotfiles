@@ -21,3 +21,6 @@ terminal:
 tui:
   textSizing: true
   tight: true
+edit:
+  # strip-comments maps old_string/new_string edits; hashline edits it cannot.
+  mode: replace

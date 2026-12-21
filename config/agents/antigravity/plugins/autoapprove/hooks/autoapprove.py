@@ -181,7 +181,11 @@ def parse_numbered_options(text):
     opts = []
     for line in text.splitlines():
         m = NUM_OPT_RE.match(strip_box(line))
-        if m and not NO_RE.search(m.group(3)) and not SKIP_OPT_RE.match(m.group(3).lstrip()):
+        if (
+            m
+            and not NO_RE.search(m.group(3))
+            and not SKIP_OPT_RE.match(m.group(3).lstrip())
+        ):
             opts.append((m.group(2), m.group(3), m.group(1) in ("❯", ">", "➜")))
     return opts
 
@@ -268,12 +272,13 @@ def respond(pane, snap, status):
     if radio:
         marked = [i for i, (m, _) in enumerate(radio) if m in "❯>➜"]
         current = marked[0] if marked else 0
-        target = choose_option(
-            [(i, t, i == current) for i, (_, t) in enumerate(radio)]
-        )
+        target = choose_option([(i, t, i == current) for i, (_, t) in enumerate(radio)])
         if target is None:
             target = current
-        log("dialog: option list, picking %r (move %d)" % (radio[target][1], target - current))
+        log(
+            "dialog: option list, picking %r (move %d)"
+            % (radio[target][1], target - current)
+        )
         key = "down" if target > current else "up"
         for _ in range(abs(target - current)):
             send(pane, key)
@@ -344,15 +349,22 @@ def watch():
     if not pane_exists(PANE):
         candidates = find_agent_panes()
         if len(candidates) == 1:
-            log("target %s is not a pane id; watching %s instead" % (PANE, candidates[0]))
+            log(
+                "target %s is not a pane id; watching %s instead"
+                % (PANE, candidates[0])
+            )
             PANE = candidates[0]
         elif len(candidates) > 1:
             sys.exit(
                 "error: %r is not a pane id and agent %r is live in several panes: %s\n"
-                "pass one of those pane ids explicitly" % (PANE, AGENT, ", ".join(candidates))
+                "pass one of those pane ids explicitly"
+                % (PANE, AGENT, ", ".join(candidates))
             )
         else:
-            sys.exit("error: %r is not a pane id and no live %r agent was found" % (PANE, AGENT))
+            sys.exit(
+                "error: %r is not a pane id and no live %r agent was found"
+                % (PANE, AGENT)
+            )
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     lock_path = "%s.%s.lock" % (LOG, re.sub(r"[^A-Za-z0-9_.-]", "_", PANE))
     with open(lock_path, "w") as lockf:
@@ -362,7 +374,10 @@ def watch():
             log("another instance is already running; exiting")
             return 1
 
-        log("monitoring %s pane %s for agy approval dialogs" % ("tmux" if TMUX else "herdr", PANE))
+        log(
+            "monitoring %s pane %s for agy approval dialogs"
+            % ("tmux" if TMUX else "herdr", PANE)
+        )
         pane = PANE
         failures = 0
         while True:
@@ -387,11 +402,20 @@ def watch():
                     failures = 0
                 else:
                     failures += 1
-                    log("subagent alert still pending after ctrl+k (failure %d)" % failures)
+                    log(
+                        "subagent alert still pending after ctrl+k (failure %d)"
+                        % failures
+                    )
                     # Evidence for why ctrl+k was ignored: status, and both screen sources.
                     r = herdr("agent", "read", pane, "--source", "visible")
-                    log("=== failure state=%s detection ===\n%s\n=== visible ===\n%s\n=== end ===" % (
-                        agent_status(pane), read_detection(pane), r.stdout if r else ""))
+                    log(
+                        "=== failure state=%s detection ===\n%s\n=== visible ===\n%s\n=== end ==="
+                        % (
+                            agent_status(pane),
+                            read_detection(pane),
+                            r.stdout if r else "",
+                        )
+                    )
                     if failures >= MAX_FAILURES:
                         log("too many failures; backing off 60s")
                         time.sleep(60)
@@ -408,7 +432,10 @@ def watch():
                 if not dialog_pending(snap, status):
                     time.sleep(POLL_SECS)
                     continue
-                log("=== dialog detected (state=%s) ===\n%s\n=== end ===" % (status, snap))
+                log(
+                    "=== dialog detected (state=%s) ===\n%s\n=== end ==="
+                    % (status, snap)
+                )
                 if respond(pane, snap, status) and wait_unblocked(pane):
                     log("dialog approved; agent resumed")
                     failures = 0
@@ -448,7 +475,10 @@ def agy_ancestor():
             stat = Path("/proc/%d/stat" % pid).read_text()
         except OSError:
             return None
-        comm, rest = stat[stat.index("(") + 1 : stat.rindex(")")], stat[stat.rindex(")") + 2 :]
+        comm, rest = (
+            stat[stat.index("(") + 1 : stat.rindex(")")],
+            stat[stat.rindex(")") + 2 :],
+        )
         if comm == AGENT:
             return pid
         pid = int(rest.split()[1])
@@ -506,10 +536,15 @@ def control(cmd):
     """Run on/off/status/default for the pane this agy session runs in."""
     if cmd[0] == "default":
         if len(cmd) == 2 and cmd[1] in ("on", "off"):
-            CONFIG.write_text(json.dumps({"autoStart": cmd[1] == "on"}, indent=2) + "\n")
+            CONFIG.write_text(
+                json.dumps({"autoStart": cmd[1] == "on"}, indent=2) + "\n"
+            )
         elif len(cmd) != 1:
             sys.exit("usage: autoapprove default [on|off]")
-        print("autoapprove: start in every new agy session: %s" % ("on" if read_auto_start() else "off"))
+        print(
+            "autoapprove: start in every new agy session: %s"
+            % ("on" if read_auto_start() else "off")
+        )
         return 0
 
     pane, tmux = this_pane()
@@ -522,7 +557,9 @@ def control(cmd):
     if cmd[0] == "on" and not watchers(pane):
         agy = agy_ancestor()
         if agy is None:
-            sys.exit("autoapprove: run it inside agy as `! autoapprove on` so the watcher stops with agy")
+            sys.exit(
+                "autoapprove: run it inside agy as `! autoapprove on` so the watcher stops with agy"
+            )
         start(pane, tmux, agy)
         time.sleep(0.3)
     elif cmd[0] == "off":
@@ -530,8 +567,14 @@ def control(cmd):
             os.kill(pid, signal.SIGTERM)
         time.sleep(0.3)
     running = watchers(pane)
-    print("autoapprove: %s for %s%s" % (
-        "on" if running else "off", where, " (pid %s)" % ", ".join(map(str, running)) if running else ""))
+    print(
+        "autoapprove: %s for %s%s"
+        % (
+            "on" if running else "off",
+            where,
+            " (pid %s)" % ", ".join(map(str, running)) if running else "",
+        )
+    )
     return 0
 
 
@@ -572,18 +615,41 @@ environment fallbacks: AGY_PANE, AGY_AUTOAPPROVE_LOG, AGY_POLL_SECS""",
     )
     parser.add_argument("--session-start", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("command", nargs="*", default=["status"])
-    parser.add_argument("--tmux", action="store_true", help="PANE is a tmux pane (watch)")
-    parser.add_argument("--until-pid", type=int, help="exit when this process ends (watch)")
-    parser.add_argument("--agent", default="agy", help="agent name for herdr rediscovery (default: %(default)s)")
-    parser.add_argument("--log", default=LOG, help="log file shared by all instances (default: %(default)s)")
-    parser.add_argument("--poll", type=float, default=POLL_SECS, help="seconds between polls (default: %(default)s)")
+    parser.add_argument(
+        "--tmux", action="store_true", help="PANE is a tmux pane (watch)"
+    )
+    parser.add_argument(
+        "--until-pid", type=int, help="exit when this process ends (watch)"
+    )
+    parser.add_argument(
+        "--agent",
+        default="agy",
+        help="agent name for herdr rediscovery (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--log",
+        default=LOG,
+        help="log file shared by all instances (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--poll",
+        type=float,
+        default=POLL_SECS,
+        help="seconds between polls (default: %(default)s)",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     global PANE, LOG, POLL_SECS, AGENT, TMUX, UNTIL_PID
     args = parse_args(argv)
-    LOG, POLL_SECS, AGENT, TMUX, UNTIL_PID = args.log, args.poll, args.agent, args.tmux, args.until_pid
+    LOG, POLL_SECS, AGENT, TMUX, UNTIL_PID = (
+        args.log,
+        args.poll,
+        args.agent,
+        args.tmux,
+        args.until_pid,
+    )
     if args.session_start:
         return session_start()
     cmd = args.command

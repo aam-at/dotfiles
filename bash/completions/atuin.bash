@@ -39,6 +39,9 @@ _atuin() {
     atuin,default-config)
       cmd="atuin__subcmd__default__subcmd__config"
       ;;
+    atuin,desktop-capture)
+      cmd="atuin__subcmd__desktop__subcmd__capture"
+      ;;
     atuin,doctor)
       cmd="atuin__subcmd__doctor"
       ;;
@@ -47,6 +50,9 @@ _atuin() {
       ;;
     atuin,gen-completions)
       cmd="atuin__subcmd__gen__subcmd__completions"
+      ;;
+    atuin,gen-reference)
+      cmd="atuin__subcmd__gen__subcmd__reference"
       ;;
     atuin,help)
       cmd="atuin__subcmd__help"
@@ -57,6 +63,9 @@ _atuin() {
     atuin,hook)
       cmd="atuin__subcmd__hook"
       ;;
+    atuin,hub)
+      cmd="atuin__subcmd__hub"
+      ;;
     atuin,import)
       cmd="atuin__subcmd__import"
       ;;
@@ -65,6 +74,9 @@ _atuin() {
       ;;
     atuin,init)
       cmd="atuin__subcmd__init"
+      ;;
+    atuin,interrupt)
+      cmd="atuin__subcmd__interrupt"
       ;;
     atuin,key)
       cmd="atuin__subcmd__key"
@@ -126,11 +138,23 @@ _atuin() {
     atuin,uuid)
       cmd="atuin__subcmd__uuid"
       ;;
+    atuin,workspace)
+      cmd="atuin__subcmd__workspace"
+      ;;
     atuin,wrapped)
       cmd="atuin__subcmd__wrapped"
       ;;
+    atuin,wrapped-gfx)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx"
+      ;;
+    atuin__subcmd____internal,persist-clipboard)
+      cmd="atuin__subcmd____internal__subcmd__persist__subcmd__clipboard"
+      ;;
     atuin__subcmd____internal,prepare-search-index)
       cmd="atuin__subcmd____internal__subcmd__prepare__subcmd__search__subcmd__index"
+      ;;
+    atuin__subcmd____internal,print-exe)
+      cmd="atuin__subcmd____internal__subcmd__print__subcmd__exe"
       ;;
     atuin__subcmd____internal,pty-proxy-active)
       cmd="atuin__subcmd____internal__subcmd__pty__subcmd__proxy__subcmd__active"
@@ -228,6 +252,9 @@ _atuin() {
     atuin__subcmd__ai__subcmd__help__subcmd__session,show)
       cmd="atuin__subcmd__ai__subcmd__help__subcmd__session__subcmd__show"
       ;;
+    atuin__subcmd__ai__subcmd__help__subcmd__session,status)
+      cmd="atuin__subcmd__ai__subcmd__help__subcmd__session__subcmd__status"
+      ;;
     atuin__subcmd__ai__subcmd__help__subcmd__session,tail)
       cmd="atuin__subcmd__ai__subcmd__help__subcmd__session__subcmd__tail"
       ;;
@@ -254,6 +281,9 @@ _atuin() {
       ;;
     atuin__subcmd__ai__subcmd__session,show)
       cmd="atuin__subcmd__ai__subcmd__session__subcmd__show"
+      ;;
+    atuin__subcmd__ai__subcmd__session,status)
+      cmd="atuin__subcmd__ai__subcmd__session__subcmd__status"
       ;;
     atuin__subcmd__ai__subcmd__session,tail)
       cmd="atuin__subcmd__ai__subcmd__session__subcmd__tail"
@@ -282,8 +312,14 @@ _atuin() {
     atuin__subcmd__ai__subcmd__session__subcmd__help,show)
       cmd="atuin__subcmd__ai__subcmd__session__subcmd__help__subcmd__show"
       ;;
+    atuin__subcmd__ai__subcmd__session__subcmd__help,status)
+      cmd="atuin__subcmd__ai__subcmd__session__subcmd__help__subcmd__status"
+      ;;
     atuin__subcmd__ai__subcmd__session__subcmd__help,tail)
       cmd="atuin__subcmd__ai__subcmd__session__subcmd__help__subcmd__tail"
+      ;;
+    atuin__subcmd__config,check)
+      cmd="atuin__subcmd__config__subcmd__check"
       ;;
     atuin__subcmd__config,disable)
       cmd="atuin__subcmd__config__subcmd__disable"
@@ -303,6 +339,12 @@ _atuin() {
     atuin__subcmd__config,set)
       cmd="atuin__subcmd__config__subcmd__set"
       ;;
+    atuin__subcmd__config,types)
+      cmd="atuin__subcmd__config__subcmd__types"
+      ;;
+    atuin__subcmd__config__subcmd__help,check)
+      cmd="atuin__subcmd__config__subcmd__help__subcmd__check"
+      ;;
     atuin__subcmd__config__subcmd__help,disable)
       cmd="atuin__subcmd__config__subcmd__help__subcmd__disable"
       ;;
@@ -320,6 +362,9 @@ _atuin() {
       ;;
     atuin__subcmd__config__subcmd__help,set)
       cmd="atuin__subcmd__config__subcmd__help__subcmd__set"
+      ;;
+    atuin__subcmd__config__subcmd__help,types)
+      cmd="atuin__subcmd__config__subcmd__help__subcmd__types"
       ;;
     atuin__subcmd__daemon,help)
       cmd="atuin__subcmd__daemon__subcmd__help"
@@ -350,6 +395,84 @@ _atuin() {
       ;;
     atuin__subcmd__daemon__subcmd__help,stop)
       cmd="atuin__subcmd__daemon__subcmd__help__subcmd__stop"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,apps)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__apps"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,delete)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__delete"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,doctor)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__doctor"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,help)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,log)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__log"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,login)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__login"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,search)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__search"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,show)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__show"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,snapshots)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__snapshots"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,start)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__start"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,stats)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__stats"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,status)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__status"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture,stop)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__stop"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,apps)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__apps"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,delete)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__delete"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,doctor)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__doctor"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,help)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__help"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,log)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__log"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,login)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__login"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,search)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__search"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,show)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__show"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,snapshots)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__snapshots"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,start)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__start"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,stats)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__stats"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,status)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__status"
+      ;;
+    atuin__subcmd__desktop__subcmd__capture__subcmd__help,stop)
+      cmd="atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__stop"
       ;;
     atuin__subcmd__dotfiles,alias)
       cmd="atuin__subcmd__dotfiles__subcmd__alias"
@@ -423,6 +546,9 @@ _atuin() {
     atuin__subcmd__help,default-config)
       cmd="atuin__subcmd__help__subcmd__default__subcmd__config"
       ;;
+    atuin__subcmd__help,desktop-capture)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture"
+      ;;
     atuin__subcmd__help,doctor)
       cmd="atuin__subcmd__help__subcmd__doctor"
       ;;
@@ -431,6 +557,9 @@ _atuin() {
       ;;
     atuin__subcmd__help,gen-completions)
       cmd="atuin__subcmd__help__subcmd__gen__subcmd__completions"
+      ;;
+    atuin__subcmd__help,gen-reference)
+      cmd="atuin__subcmd__help__subcmd__gen__subcmd__reference"
       ;;
     atuin__subcmd__help,help)
       cmd="atuin__subcmd__help__subcmd__help"
@@ -441,6 +570,9 @@ _atuin() {
     atuin__subcmd__help,hook)
       cmd="atuin__subcmd__help__subcmd__hook"
       ;;
+    atuin__subcmd__help,hub)
+      cmd="atuin__subcmd__help__subcmd__hub"
+      ;;
     atuin__subcmd__help,import)
       cmd="atuin__subcmd__help__subcmd__import"
       ;;
@@ -449,6 +581,9 @@ _atuin() {
       ;;
     atuin__subcmd__help,init)
       cmd="atuin__subcmd__help__subcmd__init"
+      ;;
+    atuin__subcmd__help,interrupt)
+      cmd="atuin__subcmd__help__subcmd__interrupt"
       ;;
     atuin__subcmd__help,key)
       cmd="atuin__subcmd__help__subcmd__key"
@@ -510,11 +645,23 @@ _atuin() {
     atuin__subcmd__help,uuid)
       cmd="atuin__subcmd__help__subcmd__uuid"
       ;;
+    atuin__subcmd__help,workspace)
+      cmd="atuin__subcmd__help__subcmd__workspace"
+      ;;
     atuin__subcmd__help,wrapped)
       cmd="atuin__subcmd__help__subcmd__wrapped"
       ;;
+    atuin__subcmd__help,wrapped-gfx)
+      cmd="atuin__subcmd__help__subcmd__wrapped__subcmd__gfx"
+      ;;
+    atuin__subcmd__help__subcmd____internal,persist-clipboard)
+      cmd="atuin__subcmd__help__subcmd____internal__subcmd__persist__subcmd__clipboard"
+      ;;
     atuin__subcmd__help__subcmd____internal,prepare-search-index)
       cmd="atuin__subcmd__help__subcmd____internal__subcmd__prepare__subcmd__search__subcmd__index"
+      ;;
+    atuin__subcmd__help__subcmd____internal,print-exe)
+      cmd="atuin__subcmd__help__subcmd____internal__subcmd__print__subcmd__exe"
       ;;
     atuin__subcmd__help__subcmd____internal,pty-proxy-active)
       cmd="atuin__subcmd__help__subcmd____internal__subcmd__pty__subcmd__proxy__subcmd__active"
@@ -570,8 +717,14 @@ _atuin() {
     atuin__subcmd__help__subcmd__ai__subcmd__session,show)
       cmd="atuin__subcmd__help__subcmd__ai__subcmd__session__subcmd__show"
       ;;
+    atuin__subcmd__help__subcmd__ai__subcmd__session,status)
+      cmd="atuin__subcmd__help__subcmd__ai__subcmd__session__subcmd__status"
+      ;;
     atuin__subcmd__help__subcmd__ai__subcmd__session,tail)
       cmd="atuin__subcmd__help__subcmd__ai__subcmd__session__subcmd__tail"
+      ;;
+    atuin__subcmd__help__subcmd__config,check)
+      cmd="atuin__subcmd__help__subcmd__config__subcmd__check"
       ;;
     atuin__subcmd__help__subcmd__config,disable)
       cmd="atuin__subcmd__help__subcmd__config__subcmd__disable"
@@ -588,6 +741,9 @@ _atuin() {
     atuin__subcmd__help__subcmd__config,set)
       cmd="atuin__subcmd__help__subcmd__config__subcmd__set"
       ;;
+    atuin__subcmd__help__subcmd__config,types)
+      cmd="atuin__subcmd__help__subcmd__config__subcmd__types"
+      ;;
     atuin__subcmd__help__subcmd__daemon,restart)
       cmd="atuin__subcmd__help__subcmd__daemon__subcmd__restart"
       ;;
@@ -599,6 +755,42 @@ _atuin() {
       ;;
     atuin__subcmd__help__subcmd__daemon,stop)
       cmd="atuin__subcmd__help__subcmd__daemon__subcmd__stop"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,apps)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__apps"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,delete)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__delete"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,doctor)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__doctor"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,log)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__log"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,login)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__login"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,search)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__search"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,show)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__show"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,snapshots)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__snapshots"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,start)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__start"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,stats)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__stats"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,status)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__status"
+      ;;
+    atuin__subcmd__help__subcmd__desktop__subcmd__capture,stop)
+      cmd="atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__stop"
       ;;
     atuin__subcmd__help__subcmd__dotfiles,alias)
       cmd="atuin__subcmd__help__subcmd__dotfiles__subcmd__alias"
@@ -639,6 +831,15 @@ _atuin() {
     atuin__subcmd__help__subcmd__hook,install)
       cmd="atuin__subcmd__help__subcmd__hook__subcmd__install"
       ;;
+    atuin__subcmd__help__subcmd__hub,label)
+      cmd="atuin__subcmd__help__subcmd__hub__subcmd__label"
+      ;;
+    atuin__subcmd__help__subcmd__hub,share)
+      cmd="atuin__subcmd__help__subcmd__hub__subcmd__share"
+      ;;
+    atuin__subcmd__help__subcmd__hub,unshare)
+      cmd="atuin__subcmd__help__subcmd__hub__subcmd__unshare"
+      ;;
     atuin__subcmd__help__subcmd__import,auto)
       cmd="atuin__subcmd__help__subcmd__import__subcmd__auto"
       ;;
@@ -647,6 +848,9 @@ _atuin() {
       ;;
     atuin__subcmd__help__subcmd__import,fish)
       cmd="atuin__subcmd__help__subcmd__import__subcmd__fish"
+      ;;
+    atuin__subcmd__help__subcmd__import,mcfly)
+      cmd="atuin__subcmd__help__subcmd__import__subcmd__mcfly"
       ;;
     atuin__subcmd__help__subcmd__import,nu)
       cmd="atuin__subcmd__help__subcmd__import__subcmd__nu"
@@ -675,6 +879,15 @@ _atuin() {
     atuin__subcmd__help__subcmd__import,zsh-hist-db)
       cmd="atuin__subcmd__help__subcmd__import__subcmd__zsh__subcmd__hist__subcmd__db"
       ;;
+    atuin__subcmd__help__subcmd__interrupt,off)
+      cmd="atuin__subcmd__help__subcmd__interrupt__subcmd__off"
+      ;;
+    atuin__subcmd__help__subcmd__interrupt,on)
+      cmd="atuin__subcmd__help__subcmd__interrupt__subcmd__on"
+      ;;
+    atuin__subcmd__help__subcmd__interrupt,status)
+      cmd="atuin__subcmd__help__subcmd__interrupt__subcmd__status"
+      ;;
     atuin__subcmd__help__subcmd__kv,delete)
       cmd="atuin__subcmd__help__subcmd__kv__subcmd__delete"
       ;;
@@ -693,11 +906,20 @@ _atuin() {
     atuin__subcmd__help__subcmd__mcp,install)
       cmd="atuin__subcmd__help__subcmd__mcp__subcmd__install"
       ;;
+    atuin__subcmd__help__subcmd__mcp,serve-local)
+      cmd="atuin__subcmd__help__subcmd__mcp__subcmd__serve__subcmd__local"
+      ;;
     atuin__subcmd__help__subcmd__output,search)
       cmd="atuin__subcmd__help__subcmd__output__subcmd__search"
       ;;
     atuin__subcmd__help__subcmd__pty__subcmd__proxy,init)
       cmd="atuin__subcmd__help__subcmd__pty__subcmd__proxy__subcmd__init"
+      ;;
+    atuin__subcmd__help__subcmd__pty__subcmd__proxy,rex-reader)
+      cmd="atuin__subcmd__help__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__reader"
+      ;;
+    atuin__subcmd__help__subcmd__pty__subcmd__proxy,rex-start)
+      cmd="atuin__subcmd__help__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__start"
       ;;
     atuin__subcmd__help__subcmd__scripts,delete)
       cmd="atuin__subcmd__help__subcmd__scripts__subcmd__delete"
@@ -759,11 +981,29 @@ _atuin() {
     atuin__subcmd__help__subcmd__threads,search)
       cmd="atuin__subcmd__help__subcmd__threads__subcmd__search"
       ;;
+    atuin__subcmd__help__subcmd__threads,setup)
+      cmd="atuin__subcmd__help__subcmd__threads__subcmd__setup"
+      ;;
     atuin__subcmd__help__subcmd__threads,show)
       cmd="atuin__subcmd__help__subcmd__threads__subcmd__show"
       ;;
+    atuin__subcmd__help__subcmd__threads,status)
+      cmd="atuin__subcmd__help__subcmd__threads__subcmd__status"
+      ;;
     atuin__subcmd__help__subcmd__threads,tail)
       cmd="atuin__subcmd__help__subcmd__threads__subcmd__tail"
+      ;;
+    atuin__subcmd__help__subcmd__workspace,init)
+      cmd="atuin__subcmd__help__subcmd__workspace__subcmd__init"
+      ;;
+    atuin__subcmd__help__subcmd__workspace,org)
+      cmd="atuin__subcmd__help__subcmd__workspace__subcmd__org"
+      ;;
+    atuin__subcmd__help__subcmd__wrapped__subcmd__gfx,play)
+      cmd="atuin__subcmd__help__subcmd__wrapped__subcmd__gfx__subcmd__play"
+      ;;
+    atuin__subcmd__help__subcmd__wrapped__subcmd__gfx,probe)
+      cmd="atuin__subcmd__help__subcmd__wrapped__subcmd__gfx__subcmd__probe"
       ;;
     atuin__subcmd__history,dedup)
       cmd="atuin__subcmd__history__subcmd__dedup"
@@ -831,6 +1071,30 @@ _atuin() {
     atuin__subcmd__hook__subcmd__help,install)
       cmd="atuin__subcmd__hook__subcmd__help__subcmd__install"
       ;;
+    atuin__subcmd__hub,help)
+      cmd="atuin__subcmd__hub__subcmd__help"
+      ;;
+    atuin__subcmd__hub,label)
+      cmd="atuin__subcmd__hub__subcmd__label"
+      ;;
+    atuin__subcmd__hub,share)
+      cmd="atuin__subcmd__hub__subcmd__share"
+      ;;
+    atuin__subcmd__hub,unshare)
+      cmd="atuin__subcmd__hub__subcmd__unshare"
+      ;;
+    atuin__subcmd__hub__subcmd__help,help)
+      cmd="atuin__subcmd__hub__subcmd__help__subcmd__help"
+      ;;
+    atuin__subcmd__hub__subcmd__help,label)
+      cmd="atuin__subcmd__hub__subcmd__help__subcmd__label"
+      ;;
+    atuin__subcmd__hub__subcmd__help,share)
+      cmd="atuin__subcmd__hub__subcmd__help__subcmd__share"
+      ;;
+    atuin__subcmd__hub__subcmd__help,unshare)
+      cmd="atuin__subcmd__hub__subcmd__help__subcmd__unshare"
+      ;;
     atuin__subcmd__import,auto)
       cmd="atuin__subcmd__import__subcmd__auto"
       ;;
@@ -842,6 +1106,9 @@ _atuin() {
       ;;
     atuin__subcmd__import,help)
       cmd="atuin__subcmd__import__subcmd__help"
+      ;;
+    atuin__subcmd__import,mcfly)
+      cmd="atuin__subcmd__import__subcmd__mcfly"
       ;;
     atuin__subcmd__import,nu)
       cmd="atuin__subcmd__import__subcmd__nu"
@@ -882,6 +1149,9 @@ _atuin() {
     atuin__subcmd__import__subcmd__help,help)
       cmd="atuin__subcmd__import__subcmd__help__subcmd__help"
       ;;
+    atuin__subcmd__import__subcmd__help,mcfly)
+      cmd="atuin__subcmd__import__subcmd__help__subcmd__mcfly"
+      ;;
     atuin__subcmd__import__subcmd__help,nu)
       cmd="atuin__subcmd__import__subcmd__help__subcmd__nu"
       ;;
@@ -908,6 +1178,30 @@ _atuin() {
       ;;
     atuin__subcmd__import__subcmd__help,zsh-hist-db)
       cmd="atuin__subcmd__import__subcmd__help__subcmd__zsh__subcmd__hist__subcmd__db"
+      ;;
+    atuin__subcmd__interrupt,help)
+      cmd="atuin__subcmd__interrupt__subcmd__help"
+      ;;
+    atuin__subcmd__interrupt,off)
+      cmd="atuin__subcmd__interrupt__subcmd__off"
+      ;;
+    atuin__subcmd__interrupt,on)
+      cmd="atuin__subcmd__interrupt__subcmd__on"
+      ;;
+    atuin__subcmd__interrupt,status)
+      cmd="atuin__subcmd__interrupt__subcmd__status"
+      ;;
+    atuin__subcmd__interrupt__subcmd__help,help)
+      cmd="atuin__subcmd__interrupt__subcmd__help__subcmd__help"
+      ;;
+    atuin__subcmd__interrupt__subcmd__help,off)
+      cmd="atuin__subcmd__interrupt__subcmd__help__subcmd__off"
+      ;;
+    atuin__subcmd__interrupt__subcmd__help,on)
+      cmd="atuin__subcmd__interrupt__subcmd__help__subcmd__on"
+      ;;
+    atuin__subcmd__interrupt__subcmd__help,status)
+      cmd="atuin__subcmd__interrupt__subcmd__help__subcmd__status"
       ;;
     atuin__subcmd__kv,delete)
       cmd="atuin__subcmd__kv__subcmd__delete"
@@ -951,11 +1245,17 @@ _atuin() {
     atuin__subcmd__mcp,install)
       cmd="atuin__subcmd__mcp__subcmd__install"
       ;;
+    atuin__subcmd__mcp,serve-local)
+      cmd="atuin__subcmd__mcp__subcmd__serve__subcmd__local"
+      ;;
     atuin__subcmd__mcp__subcmd__help,help)
       cmd="atuin__subcmd__mcp__subcmd__help__subcmd__help"
       ;;
     atuin__subcmd__mcp__subcmd__help,install)
       cmd="atuin__subcmd__mcp__subcmd__help__subcmd__install"
+      ;;
+    atuin__subcmd__mcp__subcmd__help,serve-local)
+      cmd="atuin__subcmd__mcp__subcmd__help__subcmd__serve__subcmd__local"
       ;;
     atuin__subcmd__output,help)
       cmd="atuin__subcmd__output__subcmd__help"
@@ -975,11 +1275,23 @@ _atuin() {
     atuin__subcmd__pty__subcmd__proxy,init)
       cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__init"
       ;;
+    atuin__subcmd__pty__subcmd__proxy,rex-reader)
+      cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__reader"
+      ;;
+    atuin__subcmd__pty__subcmd__proxy,rex-start)
+      cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__start"
+      ;;
     atuin__subcmd__pty__subcmd__proxy__subcmd__help,help)
       cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__help__subcmd__help"
       ;;
     atuin__subcmd__pty__subcmd__proxy__subcmd__help,init)
       cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__help__subcmd__init"
+      ;;
+    atuin__subcmd__pty__subcmd__proxy__subcmd__help,rex-reader)
+      cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__help__subcmd__rex__subcmd__reader"
+      ;;
+    atuin__subcmd__pty__subcmd__proxy__subcmd__help,rex-start)
+      cmd="atuin__subcmd__pty__subcmd__proxy__subcmd__help__subcmd__rex__subcmd__start"
       ;;
     atuin__subcmd__scripts,delete)
       cmd="atuin__subcmd__scripts__subcmd__delete"
@@ -1098,8 +1410,14 @@ _atuin() {
     atuin__subcmd__threads,search)
       cmd="atuin__subcmd__threads__subcmd__search"
       ;;
+    atuin__subcmd__threads,setup)
+      cmd="atuin__subcmd__threads__subcmd__setup"
+      ;;
     atuin__subcmd__threads,show)
       cmd="atuin__subcmd__threads__subcmd__show"
+      ;;
+    atuin__subcmd__threads,status)
+      cmd="atuin__subcmd__threads__subcmd__status"
       ;;
     atuin__subcmd__threads,tail)
       cmd="atuin__subcmd__threads__subcmd__tail"
@@ -1125,11 +1443,53 @@ _atuin() {
     atuin__subcmd__threads__subcmd__help,search)
       cmd="atuin__subcmd__threads__subcmd__help__subcmd__search"
       ;;
+    atuin__subcmd__threads__subcmd__help,setup)
+      cmd="atuin__subcmd__threads__subcmd__help__subcmd__setup"
+      ;;
     atuin__subcmd__threads__subcmd__help,show)
       cmd="atuin__subcmd__threads__subcmd__help__subcmd__show"
       ;;
+    atuin__subcmd__threads__subcmd__help,status)
+      cmd="atuin__subcmd__threads__subcmd__help__subcmd__status"
+      ;;
     atuin__subcmd__threads__subcmd__help,tail)
       cmd="atuin__subcmd__threads__subcmd__help__subcmd__tail"
+      ;;
+    atuin__subcmd__workspace,help)
+      cmd="atuin__subcmd__workspace__subcmd__help"
+      ;;
+    atuin__subcmd__workspace,init)
+      cmd="atuin__subcmd__workspace__subcmd__init"
+      ;;
+    atuin__subcmd__workspace,org)
+      cmd="atuin__subcmd__workspace__subcmd__org"
+      ;;
+    atuin__subcmd__workspace__subcmd__help,help)
+      cmd="atuin__subcmd__workspace__subcmd__help__subcmd__help"
+      ;;
+    atuin__subcmd__workspace__subcmd__help,init)
+      cmd="atuin__subcmd__workspace__subcmd__help__subcmd__init"
+      ;;
+    atuin__subcmd__workspace__subcmd__help,org)
+      cmd="atuin__subcmd__workspace__subcmd__help__subcmd__org"
+      ;;
+    atuin__subcmd__wrapped__subcmd__gfx,help)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx__subcmd__help"
+      ;;
+    atuin__subcmd__wrapped__subcmd__gfx,play)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx__subcmd__play"
+      ;;
+    atuin__subcmd__wrapped__subcmd__gfx,probe)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx__subcmd__probe"
+      ;;
+    atuin__subcmd__wrapped__subcmd__gfx__subcmd__help,help)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx__subcmd__help__subcmd__help"
+      ;;
+    atuin__subcmd__wrapped__subcmd__gfx__subcmd__help,play)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx__subcmd__help__subcmd__play"
+      ;;
+    atuin__subcmd__wrapped__subcmd__gfx__subcmd__help,probe)
+      cmd="atuin__subcmd__wrapped__subcmd__gfx__subcmd__help__subcmd__probe"
       ;;
     *)
       ;;
@@ -1138,7 +1498,7 @@ _atuin() {
 
   case "${cmd}" in
   atuin)
-    opts="-h -V --help --version search output stats sync login logout register key status account history setup init import doctor update kv store dotfiles scripts hook ai threads resume mcp wrapped trick-or-treat default-config config info daemon __internal __internal_ pty-proxy uuid contributors gen-completions help"
+    opts="-h -V --help --version search output desktop-capture stats sync login logout register key status account history setup init import doctor update kv store dotfiles scripts hook ai threads hub resume mcp interrupt wrapped trick-or-treat default-config config workspace info daemon __internal __internal_ pty-proxy uuid gen-reference wrapped-gfx contributors gen-completions help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1152,7 +1512,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd____internal)
-    opts="prepare-search-index pty-proxy-active"
+    opts="prepare-search-index pty-proxy-active print-exe persist-clipboard"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1179,7 +1539,35 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd____internal__subcmd__persist__subcmd__clipboard)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd____internal__subcmd__prepare__subcmd__search__subcmd__index)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd____internal__subcmd__print__subcmd__exe)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -1416,7 +1804,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__account__subcmd__login)
-    opts="-u -p -k -t -h --username --password --key --totp-code --from-registration --help"
+    opts="-u -p -k -t -h --username --password --key --totp-code --reset-store --from-registration --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1514,7 +1902,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai)
-    opts="-h --help inline init session resume help"
+    opts="-h --help init inline session resume help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1528,7 +1916,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__help)
-    opts="inline init session resume help"
+    opts="init inline session resume help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1598,7 +1986,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__help__subcmd__session)
-    opts="list show search tail import push resume enable"
+    opts="list show status search tail import push resume enable"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1709,6 +2097,20 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__ai__subcmd__help__subcmd__session__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 5 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__ai__subcmd__help__subcmd__session__subcmd__tail)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 5 ]]; then
@@ -1738,20 +2140,12 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__inline)
-    opts="-v -h --verbose --api-endpoint --api-token --hook --help"
+    opts="-h --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
     case "${prev}" in
-    --api-endpoint)
-      COMPREPLY=($(compgen -f "${cur}"))
-      return 0
-      ;;
-    --api-token)
-      COMPREPLY=($(compgen -f "${cur}"))
-      return 0
-      ;;
     *)
       COMPREPLY=()
       ;;
@@ -1767,7 +2161,7 @@ _atuin() {
     fi
     case "${prev}" in
     --in)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --branch)
@@ -1794,7 +2188,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__session)
-    opts="-h --help list show search tail import push resume enable help"
+    opts="-h --help list show status search tail import push resume enable help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1822,7 +2216,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__session__subcmd__help)
-    opts="list show search tail import push resume enable help"
+    opts="list show status search tail import push resume enable help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -1947,6 +2341,20 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__ai__subcmd__session__subcmd__help__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 5 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__ai__subcmd__session__subcmd__help__subcmd__tail)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 5 ]]; then
@@ -1969,7 +2377,7 @@ _atuin() {
     fi
     case "${prev}" in
     --harness)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp amp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --style)
@@ -1984,12 +2392,24 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__session__subcmd__list)
-    opts="-h --style --help"
+    opts="-h --workspace --since --limit --exclude-subagents --this-host --style --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
     case "${prev}" in
+    --workspace)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --since)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --limit)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
     --style)
       COMPREPLY=($(compgen -W "auto plain pretty json ndjson" -- "${cur}"))
       return 0
@@ -2009,7 +2429,7 @@ _atuin() {
     fi
     case "${prev}" in
     --harness)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp amp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --session)
@@ -2031,7 +2451,7 @@ _atuin() {
     fi
     case "${prev}" in
     --in)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --branch)
@@ -2065,7 +2485,7 @@ _atuin() {
     fi
     case "${prev}" in
     --harness)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp amp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --limit)
@@ -2084,6 +2504,24 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__ai__subcmd__session__subcmd__show)
+    opts="-h --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --style)
+      COMPREPLY=($(compgen -W "auto plain pretty json ndjson" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__ai__subcmd__session__subcmd__status)
     opts="-h --style --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -2120,7 +2558,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__config)
-    opts="-h --help get set enable disable print help"
+    opts="-h --help get set print check types enable disable help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -2133,8 +2571,22 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__config__subcmd__check)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__config__subcmd__disable)
-    opts="-h --help daemon output-capture octavo threads"
+    opts="-h --help daemon output-capture threads"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -2148,7 +2600,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__config__subcmd__enable)
-    opts="-h --help daemon output-capture octavo threads"
+    opts="-h --help smolqlite daemon output-capture threads"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -2176,8 +2628,22 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__config__subcmd__help)
-    opts="get set enable disable print help"
+    opts="get set print check types enable disable help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__config__subcmd__help__subcmd__check)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
@@ -2273,6 +2739,20 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__config__subcmd__help__subcmd__types)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__config__subcmd__print)
     opts="-h --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
@@ -2288,7 +2768,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__config__subcmd__set)
-    opts="-t -h --type --help"
+    opts="-t -h --type --force --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -2302,6 +2782,20 @@ _atuin() {
       COMPREPLY=($(compgen -W "auto string boolean integer float" -- "${cur}"))
       return 0
       ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__config__subcmd__types)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
     *)
       COMPREPLY=()
       ;;
@@ -2480,6 +2974,452 @@ _atuin() {
   atuin__subcmd__default__subcmd__config)
     opts="-h --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture)
+    opts="-h --help status stop start log search delete show snapshots stats apps login doctor help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__apps)
+    opts="-h --write --no-write --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__delete)
+    opts="-h --app --after --before --all --id --yes --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --app)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --after)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --before)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --id)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__doctor)
+    opts="-h --outline --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --outline)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help)
+    opts="status stop start log search delete show snapshots stats apps login doctor help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__apps)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__delete)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__doctor)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__help)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__log)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__login)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__search)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__show)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__snapshots)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__start)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__stats)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__help__subcmd__stop)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__log)
+    opts="-h --limit --kind --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --limit)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --kind)
+      COMPREPLY=($(compgen -W "active dialog background notification" -- "${cur}"))
+      return 0
+      ;;
+    --style)
+      COMPREPLY=($(compgen -W "table json ndjson" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__login)
+    opts="-h --shell --in-desktop-session --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --shell)
+      COMPREPLY=($(compgen -W "sh fish nu" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__search)
+    opts="-h --app --kind --after --before --limit --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --app)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --kind)
+      COMPREPLY=($(compgen -W "active dialog background notification" -- "${cur}"))
+      return 0
+      ;;
+    --after)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --before)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --limit)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --style)
+      COMPREPLY=($(compgen -W "auto plain pretty json ndjson" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__show)
+    opts="-h --first --snapshot --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --snapshot)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__snapshots)
+    opts="-h --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --style)
+      COMPREPLY=($(compgen -W "table json ndjson" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__start)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__stats)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__status)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__desktop__subcmd__capture__subcmd__stop)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
@@ -2813,8 +3753,22 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__gen__subcmd__reference)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help)
-    opts="search output stats sync login logout register key status account history setup init import doctor update kv store dotfiles scripts hook ai threads resume mcp wrapped trick-or-treat default-config config info daemon __internal __internal_ pty-proxy uuid contributors gen-completions help"
+    opts="search output desktop-capture stats sync login logout register key status account history setup init import doctor update kv store dotfiles scripts hook ai threads hub resume mcp interrupt wrapped trick-or-treat default-config config workspace info daemon __internal __internal_ pty-proxy uuid gen-reference wrapped-gfx contributors gen-completions help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -2828,7 +3782,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd____internal)
-    opts="prepare-search-index pty-proxy-active"
+    opts="prepare-search-index pty-proxy-active print-exe persist-clipboard"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -2855,7 +3809,35 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd____internal__subcmd__persist__subcmd__clipboard)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd____internal__subcmd__prepare__subcmd__search__subcmd__index)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd____internal__subcmd__print__subcmd__exe)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -2982,7 +3964,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__ai)
-    opts="inline init session resume"
+    opts="init inline session resume"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -3038,7 +4020,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__ai__subcmd__session)
-    opts="list show search tail import push resume enable"
+    opts="list show status search tail import push resume enable"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -3149,6 +4131,20 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd__ai__subcmd__session__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 5 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd__ai__subcmd__session__subcmd__tail)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 5 ]]; then
@@ -3164,8 +4160,22 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__config)
-    opts="get set enable disable print"
+    opts="get set print check types enable disable"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__config__subcmd__check)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
@@ -3234,6 +4244,20 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__config__subcmd__set)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__config__subcmd__types)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -3345,6 +4369,188 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture)
+    opts="status stop start log search delete show snapshots stats apps login doctor"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__apps)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__delete)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__doctor)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__log)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__login)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__search)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__show)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__snapshots)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__start)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__stats)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__desktop__subcmd__capture__subcmd__stop)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd__doctor)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
@@ -3430,6 +4636,20 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__gen__subcmd__completions)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__gen__subcmd__reference)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -3611,8 +4831,64 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd__hub)
+    opts="unshare share label"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__hub__subcmd__label)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__hub__subcmd__share)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__hub__subcmd__unshare)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd__import)
-    opts="auto zsh zsh-hist-db bash replxx resh fish nu nu-hist-db xonsh xonsh-sqlite powershell"
+    opts="auto zsh zsh-hist-db bash replxx resh fish nu nu-hist-db xonsh xonsh-sqlite powershell mcfly"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -3654,6 +4930,20 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__import__subcmd__fish)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__import__subcmd__mcfly)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -3821,6 +5111,62 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd__interrupt)
+    opts="status on off"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__interrupt__subcmd__off)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__interrupt__subcmd__on)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__interrupt__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd__key)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
@@ -3948,7 +5294,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__mcp)
-    opts="install"
+    opts="serve-local install"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -3962,6 +5308,20 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__mcp__subcmd__install)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__mcp__subcmd__serve__subcmd__local)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -4004,7 +5364,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__pty__subcmd__proxy)
-    opts="init"
+    opts="init rex-reader rex-start"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -4018,6 +5378,34 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__pty__subcmd__proxy__subcmd__init)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__reader)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__start)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -4354,7 +5742,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__help__subcmd__threads)
-    opts="list show search tail import push resume enable"
+    opts="setup list show status search tail import push resume enable"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -4451,7 +5839,35 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd__threads__subcmd__setup)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd__threads__subcmd__show)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__threads__subcmd__status)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -4521,9 +5937,93 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__help__subcmd__workspace)
+    opts="init org"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__workspace__subcmd__init)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__workspace__subcmd__org)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__help__subcmd__wrapped)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__wrapped__subcmd__gfx)
+    opts="play probe"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__wrapped__subcmd__gfx__subcmd__play)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__help__subcmd__wrapped__subcmd__gfx__subcmd__probe)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
@@ -4760,7 +6260,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__history__subcmd__last)
-    opts="-f -h --human --cmd-only --tz --timezone --format --help"
+    opts="-f -h --human --cmd-only --tz --timezone --format --style --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -4782,6 +6282,10 @@ _atuin() {
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
       ;;
+    --style)
+      COMPREPLY=($(compgen -W "json ndjson" -- "${cur}"))
+      return 0
+      ;;
     *)
       COMPREPLY=()
       ;;
@@ -4790,7 +6294,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__history__subcmd__list)
-    opts="-c -s -r -f -h --cwd --session --human --cmd-only --print0 --reverse --tz --timezone --format --help"
+    opts="-c -s -r -f -h --cwd --session --human --cmd-only --print0 --reverse --tz --timezone --format --style --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -4818,6 +6322,10 @@ _atuin() {
       ;;
     -f)
       COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --style)
+      COMPREPLY=($(compgen -W "json ndjson" -- "${cur}"))
       return 0
       ;;
     *)
@@ -4951,8 +6459,138 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__hub)
+    opts="-h --help unshare share label help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__help)
+    opts="unshare share label help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__help__subcmd__help)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__help__subcmd__label)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__help__subcmd__share)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__help__subcmd__unshare)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__label)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__share)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__hub__subcmd__unshare)
+    opts="-h --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --style)
+      COMPREPLY=($(compgen -W "auto plain pretty json ndjson" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__import)
-    opts="-h --help auto zsh zsh-hist-db bash replxx resh fish nu nu-hist-db xonsh xonsh-sqlite powershell help"
+    opts="-h --help auto zsh zsh-hist-db bash replxx resh fish nu nu-hist-db xonsh xonsh-sqlite powershell mcfly help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5008,7 +6646,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__import__subcmd__help)
-    opts="auto zsh zsh-hist-db bash replxx resh fish nu nu-hist-db xonsh xonsh-sqlite powershell help"
+    opts="auto zsh zsh-hist-db bash replxx resh fish nu nu-hist-db xonsh xonsh-sqlite powershell mcfly help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5064,6 +6702,20 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__import__subcmd__help__subcmd__help)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__import__subcmd__help__subcmd__mcfly)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -5196,6 +6848,28 @@ _atuin() {
       return 0
     fi
     case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__import__subcmd__mcfly)
+    opts="-f -h --file --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --file)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    -f)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
     *)
       COMPREPLY=()
       ;;
@@ -5344,12 +7018,150 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__init)
-    opts="-h --disable-ctrl-r --disable-up-arrow --disable-ai --bind-ai-resume --help zsh bash fish nu xonsh powershell"
+    opts="-h --disable-ctrl-r --disable-up-arrow --bind-ai-resume --disable-ai --help zsh bash fish nu xonsh powershell"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
     case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt)
+    opts="-h --help status on off help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__help)
+    opts="status on off help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__help__subcmd__help)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__help__subcmd__off)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__help__subcmd__on)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__help__subcmd__status)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__off)
+    opts="-h --session --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --session)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__on)
+    opts="-h --session --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --session)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__interrupt__subcmd__status)
+    opts="-h --session --json --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --session)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
     *)
       COMPREPLY=()
       ;;
@@ -5594,7 +7406,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__login)
-    opts="-u -p -k -t -h --username --password --key --totp-code --from-registration --help"
+    opts="-u -p -k -t -h --username --password --key --totp-code --reset-store --from-registration --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5654,7 +7466,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__mcp)
-    opts="-h --help install help"
+    opts="-h --help serve-local install help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5668,7 +7480,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__mcp__subcmd__help)
-    opts="install help"
+    opts="serve-local install help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5709,7 +7521,35 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__mcp__subcmd__help__subcmd__serve__subcmd__local)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__mcp__subcmd__install)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__mcp__subcmd__serve__subcmd__local)
     opts="-h --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -5810,7 +7650,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__pty__subcmd__proxy)
-    opts="-h --debug-markers --shell --help init help"
+    opts="-h --debug-markers --shell --help init rex-reader rex-start help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5828,7 +7668,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__pty__subcmd__proxy__subcmd__help)
-    opts="init help"
+    opts="init rex-reader rex-start help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5869,8 +7709,64 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__pty__subcmd__proxy__subcmd__help__subcmd__rex__subcmd__reader)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__pty__subcmd__proxy__subcmd__help__subcmd__rex__subcmd__start)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__pty__subcmd__proxy__subcmd__init)
     opts="-h --help zsh bash fish nu"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__reader)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__pty__subcmd__proxy__subcmd__rex__subcmd__start)
+    opts="-h --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -5929,7 +7825,7 @@ _atuin() {
     fi
     case "${prev}" in
     --in)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --branch)
@@ -6238,7 +8134,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__search)
-    opts="-c -e -b -i -r -f -h --cwd --exclude-cwd --exit --exclude-exit --before --after --limit --offset --interactive --filter-mode --search-mode --shell-up-key-binding --keymap-mode --human --cmd-only --print0 --delete --delete-it-all --reverse --tz --timezone --format --inline-height --author --include-duplicates --result-file --shell --help"
+    opts="-c -e -b -i -r -f -h --cwd --exclude-cwd --exit --exclude-exit --before --after --limit --offset --interactive --filter-mode --search-mode --shell-up-key-binding --keymap-mode --human --cmd-only --print0 --delete --delete-it-all --reverse --tz --timezone --format --style --inline-height --author --include-duplicates --result-file --shell --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -6316,6 +8212,10 @@ _atuin() {
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
       ;;
+    --style)
+      COMPREPLY=($(compgen -W "json ndjson" -- "${cur}"))
+      return 0
+      ;;
     --inline-height)
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
@@ -6340,13 +8240,33 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__setup)
-    opts="-h --yes --no-shell-history --no-threads --no-agent-history --no-ctrl-r --no-up-arrow --no-mcp --sync --no-import --help"
+    opts="-h --yes --only --no-import --shell-history --no-shell-history --shells --output-capture --no-output-capture --desktop-capture --no-desktop-capture --desktop-apps --threads --no-threads --agent-history --no-agent-history --agents --ctrl-r --no-ctrl-r --up-arrow --no-up-arrow --ai-resume --no-ai-resume --mcp --no-mcp --mods --no-mods --daemon --no-daemon --sync --sync-mode --hub --no-hub --upload-threads --backfill --no-backfill --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
     case "${prev}" in
+    --shells)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --desktop-apps)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --agents)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
     --sync)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --sync-mode)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --upload-threads)
       COMPREPLY=($(compgen -f "${cur}"))
       return 0
       ;;
@@ -6714,7 +8634,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__threads)
-    opts="-h --help list show search tail import push resume enable help"
+    opts="-h --help setup list show status search tail import push resume enable help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -6742,7 +8662,7 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__threads__subcmd__help)
-    opts="list show search tail import push resume enable help"
+    opts="setup list show status search tail import push resume enable help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
@@ -6853,7 +8773,35 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__threads__subcmd__help__subcmd__setup)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__threads__subcmd__help__subcmd__show)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__threads__subcmd__help__subcmd__status)
     opts=""
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -6889,7 +8837,7 @@ _atuin() {
     fi
     case "${prev}" in
     --harness)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp amp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --style)
@@ -6904,12 +8852,24 @@ _atuin() {
     return 0
     ;;
   atuin__subcmd__threads__subcmd__list)
-    opts="-h --style --help"
+    opts="-h --workspace --since --limit --exclude-subagents --this-host --style --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
     case "${prev}" in
+    --workspace)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --since)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    --limit)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
     --style)
       COMPREPLY=($(compgen -W "auto plain pretty json ndjson" -- "${cur}"))
       return 0
@@ -6929,7 +8889,7 @@ _atuin() {
     fi
     case "${prev}" in
     --harness)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp amp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --session)
@@ -6951,7 +8911,7 @@ _atuin() {
     fi
     case "${prev}" in
     --in)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --branch)
@@ -6985,7 +8945,7 @@ _atuin() {
     fi
     case "${prev}" in
     --harness)
-      COMPREPLY=($(compgen -W "claude-code codex copilot grok kiro opencode pi omp amp" -- "${cur}"))
+      COMPREPLY=($(compgen -W "claude-code codex copilot grok hermes kiro opencode pi omp amp vibe antigravity" -- "${cur}"))
       return 0
       ;;
     --limit)
@@ -7003,7 +8963,39 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
+  atuin__subcmd__threads__subcmd__setup)
+    opts="-h --yes --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
   atuin__subcmd__threads__subcmd__show)
+    opts="-h --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --style)
+      COMPREPLY=($(compgen -W "auto plain pretty json ndjson" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__threads__subcmd__status)
     opts="-h --style --help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
@@ -7085,9 +9077,225 @@ _atuin() {
     COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
     return 0
     ;;
-  atuin__subcmd__wrapped)
-    opts="-h --help"
+  atuin__subcmd__workspace)
+    opts="-h --help init org help"
     if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__workspace__subcmd__help)
+    opts="init org help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__workspace__subcmd__help__subcmd__help)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__workspace__subcmd__help__subcmd__init)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__workspace__subcmd__help__subcmd__org)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__workspace__subcmd__init)
+    opts="-h --org --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --org)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__workspace__subcmd__org)
+    opts="-h --style --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --style)
+      COMPREPLY=($(compgen -W "plain json" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped)
+    opts="-h --mode --demo --explain-age --explain-quotes --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --mode)
+      COMPREPLY=($(compgen -W "auto gfx tui" -- "${cur}"))
+      return 0
+      ;;
+    --demo)
+      COMPREPLY=($(compgen -W "typical agent-heavy artisan ancient toddler insomniac tie solo" -- "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx)
+    opts="-h --help play probe help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx__subcmd__help)
+    opts="play probe help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx__subcmd__help__subcmd__help)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx__subcmd__help__subcmd__play)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx__subcmd__help__subcmd__probe)
+    opts=""
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx__subcmd__play)
+    opts="-h --protocol --any-terminal --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
+      COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+      return 0
+    fi
+    case "${prev}" in
+    --protocol)
+      COMPREPLY=($(compgen -f "${cur}"))
+      return 0
+      ;;
+    *)
+      COMPREPLY=()
+      ;;
+    esac
+    COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
+    return 0
+    ;;
+  atuin__subcmd__wrapped__subcmd__gfx__subcmd__probe)
+    opts="-h --help"
+    if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
       COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
       return 0
     fi
