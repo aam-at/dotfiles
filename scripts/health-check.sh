@@ -84,6 +84,8 @@ log_check() {
   echo -e "${CYAN}[CHECK]${NC} $1"
 }
 
+# Failures are counted, not returned: under `set -e` a non-zero status would end
+# the run at the first missing tool.
 check() {
   local name="$1"
   local cmd="$2"
@@ -92,10 +94,8 @@ check() {
   if eval "$cmd" &>/dev/null; then
     log_success "$name"
     ((++PASSED))
-    return 0
   else
     log_error "$name"
-    return 1
   fi
 }
 
@@ -109,10 +109,8 @@ check_with_output() {
     log_success "$name"
     [ "$VERBOSE" = true ] && echo -e "  ${MAGENTA}Output:${NC} $output"
     ((++PASSED))
-    return 0
   else
     log_error "$name - $output"
-    return 1
   fi
 }
 
@@ -231,7 +229,6 @@ check_system_tools() {
   check "dust" "command -v dust"
   check "ncdu" "command -v ncdu"
   check "procs" "command -v procs"
-  check "duf" "command -v duf"
   check "watchexec" "command -v watchexec"
 }
 
@@ -277,16 +274,24 @@ check_ai_tools() {
   check "Opencode" "command -v opencode"
 }
 
+# Print how many milliseconds a command takes.
+elapsed_ms() {
+  local start=${EPOCHREALTIME//[^0-9]/}
+  "$@" &>/dev/null || true
+  echo $(((${EPOCHREALTIME//[^0-9]/} - start) / 1000))
+}
+
 # Check performance
 check_performance() {
   section "Performance"
 
   # Check shell startup time
   if command -v fish &>/dev/null; then
-    local fish_time=$(fish -c "exit" 2>&1 | grep -oP '\d+\.\d+' || echo "N/A")
-    log_info "Fish startup time: ${fish_time}s"
+    local fish_ms
+    fish_ms=$(elapsed_ms fish -i -c exit)
+    log_info "Fish startup time: ${fish_ms}ms"
 
-    if (($(echo "$fish_time > 0.5" | bc -l 2>/dev/null || echo 0))); then
+    if ((fish_ms > 500)); then
       log_warning "Fish startup is slow (>0.5s)"
     else
       log_success "Fish startup is fast"
@@ -295,8 +300,7 @@ check_performance() {
 
   # Check Neovim startup time
   if command -v nvim &>/dev/null; then
-    local nvim_time=$(nvim --headless -c 'qa' 2>&1 | grep -oP '\d+\.\d+' || echo "N/A")
-    log_info "Neovim startup time: ${nvim_time}s"
+    log_info "Neovim startup time: $(elapsed_ms nvim --headless -c qa)ms"
   fi
 }
 
@@ -339,7 +343,7 @@ show_recommendations() {
       echo -e "• Install fish shell for the best experience"
     fi
 
-    if [ "$SHELL" != *"fish"* ]; then
+    if [[ "$SHELL" != *"fish"* ]]; then
       echo -e "• Set fish as your default shell: chsh -s \$(which fish)"
     fi
 

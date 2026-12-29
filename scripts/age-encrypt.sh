@@ -116,7 +116,7 @@ decrypt_file() {
   fi
 
   log_info "Decrypting: $input -> $output"
-  age -d -o "$output" "$input"
+  age -d -i "$AGE_KEY_FILE" -o "$output" "$input"
 
   log_success "File decrypted: $output"
 }
@@ -154,7 +154,6 @@ encrypt_directory() {
 decrypt_directory() {
   local archive="$1"
   local output_dir="${2:-.}"
-  local temp_archive="/tmp/$(basename "$archive" .age)"
 
   if [ ! -f "$archive" ]; then
     log_error "Archive not found: $archive"
@@ -166,12 +165,9 @@ decrypt_directory() {
     return 1
   fi
 
-  log_info "Decrypting archive..."
-  age -d -o "$temp_archive" "$archive"
-
-  log_info "Extracting archive..."
-  tar -xf "$temp_archive" -C "$output_dir"
-  rm "$temp_archive"
+  # Piped so the decrypted archive is never written to disk.
+  log_info "Decrypting and extracting archive..."
+  age -d -i "$AGE_KEY_FILE" "$archive" | tar -xf - -C "$output_dir"
 
   log_success "Directory decrypted to: $output_dir"
 }
