@@ -39,7 +39,7 @@ export LIBRARY_PATH="$CUPTI_HOME/lib64:$LIBRARY_PATH"
 export LOCAL_PATH="$HOME/.local"
 export CPATH="$LOCAL_PATH/include:$CPATH"
 export LD_LIBRARY_PATH="$LOCAL_PATH/lib:$LD_LIBRARY_PATH"
-export LIBRARY_PATH="$LIBRARY_PATH/lib:$LIBRARY_PATH"
+export LIBRARY_PATH="$LOCAL_PATH/lib:$LIBRARY_PATH"
 
 export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 # Configure go programs
