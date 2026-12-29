@@ -2,36 +2,10 @@
 # Basic functions #
 ###################
 function __fish_config_source_env --description 'Merge ~/.env exports into fish and keep PATH ordering intact'
-    set -l env_file ~/.env
-    set -l env_fish_file ~/.env.fish
-
-    # Check if .env.fish exists, if not, create it
-    if not test -r $env_fish_file
-        # If .env.fish doesn't exist, create it from .env
-        if test -r $env_file
-            # Create .env.fish by extracting exports from .env
-            set -l env_content (cat $env_file)
-            for line in $env_content
-                if echo $line | grep -q '^export ' # Only process export lines
-                    # Remove 'export ' and split the remaining string by the first '='
-                    set -l export_line (string trim (string replace 'export ' '' $line))
-                    set -l var_name (string split '=' $export_line)[1]
-                    set -l var_value (string split '=' $export_line)[2..]
-                    set var_value (string join '=' $var_value) # In case the value has multiple '=' signs
-                    echo "set -gx $var_name $var_value" >>$env_fish_file
-                end
-            end
-            echo "Generated $env_fish_file from $env_file."
-        end
-    end
-
-    # Now proceed to source the .env.fish (or .env)
-    if test -r $env_fish_file
-        source $env_fish_file
-    else
-        if test -r $env_file
-            source $env_file
-        end
+    # Translate `export NAME=VALUE` lines on every start; builtins only, so there
+    # is no cached copy to go stale.
+    if test -r ~/.env
+        string replace -rf '^export (\w+)=(.*)$' 'set -gx $1 $2' <~/.env | source
     end
 
     set -U fish_user_paths $env_path $fish_user_paths
@@ -60,7 +34,7 @@ end
 __fish_config_source_env
 
 # Keep desktop application choices identical to the niri source of truth.
-# These explicit assignments intentionally override a stale ~/.env.fish cache.
+# These explicit assignments intentionally override ~/.env.
 set -gx TERMINAL kitty
 set -gx FILE_MANAGER thunar
 set -gx BROWSER microsoft-edge-stable

@@ -107,6 +107,18 @@ add_ppa_and_install fish-shell/release-3 fish
 add_ppa_and_install git-core/ppa \
   gh git git-annex git-crypt git-flow git-hub git-lfs git-secrets
 
+# config/git/config keeps credentials in the desktop keyring through this
+# helper, which Debian and Ubuntu ship only as source.
+if [ ! -x "$(git --exec-path)/git-credential-libsecret" ] && ! command -v git-credential-libsecret &>/dev/null; then
+  echo "Building git-credential-libsecret..."
+  install_packages libsecret-1-dev
+  # shellcheck disable=SC2046 # pkg-config prints separate flags
+  sudo gcc -O2 -o /usr/local/bin/git-credential-libsecret \
+    /usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret.c \
+    $(pkg-config --cflags --libs libsecret-1 glib-2.0) ||
+    echo "Warning: failed to build git-credential-libsecret; git will only cache credentials in memory" >&2
+fi
+
 install_github_deb delta dandavison/delta '.name | endswith("amd64.deb") and contains("musl")'
 install_github_deb fastfetch fastfetch-cli/fastfetch '.name | endswith("amd64.deb")'
 

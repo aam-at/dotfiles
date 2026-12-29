@@ -27,19 +27,18 @@ ulimit -n 65536 2>/dev/null
 # should be on the output of commands, not on the prompt
 #force_color_prompt=yes
 
-# Check and set KITTY_PID if it's empty
-if [ -z "$KITTY_PID" ]; then
-  export KITTY_PID=$(tmux showenv KITTY_PID 2>/dev/null | awk -F= '{print $2}')
-fi
-# Check and set KITTY_WINDOW_ID if it's empty
-if [ -z "$KITTY_WINDOW_ID" ]; then
-  KITTY_WINDOW_ID=$(tmux showenv KITTY_WINDOW_ID 2>/dev/null | awk -F= '{print $2}')
-fi
-
-if [ -n "$KITTY_PID" ] || [ -n "$KITTY_WINDOW_ID" ]; then
-  export TERM='xterm-kitty'
-elif [[ -n $TMUX ]]; then
+if [[ -n $TMUX ]]; then
+  # Let `kitty @` reach the outer kitty, but keep TERM describing tmux, which is
+  # the terminal programs talk to here.
+  if [ -z "$KITTY_PID" ]; then
+    export KITTY_PID=$(tmux showenv KITTY_PID 2>/dev/null | awk -F= '{print $2}')
+  fi
+  if [ -z "$KITTY_WINDOW_ID" ]; then
+    KITTY_WINDOW_ID=$(tmux showenv KITTY_WINDOW_ID 2>/dev/null | awk -F= '{print $2}')
+  fi
   export TERM='screen-256color'
+elif [ -n "$KITTY_PID" ] || [ -n "$KITTY_WINDOW_ID" ]; then
+  export TERM='xterm-kitty'
 fi
 
 if [ -n "$force_color_prompt" ]; then
@@ -371,8 +370,7 @@ function copy_password() {
 
 function emacs() {
   # https://github.com/syl20bnr/spacemacs/wiki/Terminal
-  local TERM=xterm-24bit
-  eval "$(which emacs) $@"
+  TERM=xterm-24bit command emacs "$@"
 }
 
 # Open HerdR in its dedicated Kitty OS window instead of nesting it in tmux.

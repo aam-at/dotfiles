@@ -34,8 +34,8 @@
     email = alexander.matyasko@gmail.com
     name = Alexander Matyasko
 [diff "gpg"]
+	# Never set cachetextconv here: it stores the decrypted text in the repo.
 	textconv = gpg --no-tty --decrypt
-	cachetextconv = true
 	binary = true
 [diff "pdf"]
     textconv = sh -c 'pdftotext -layout -enc UTF-8 "$0" -'
@@ -50,4 +50,6 @@
 	process = git-lfs filter-process
 	required = true
 [credential]
-	helper = store
+	# Keep credentials in memory for an hour, and in the desktop keyring.
+	helper = cache --timeout=3600
+	helper = libsecret
